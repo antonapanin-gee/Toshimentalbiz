@@ -63,6 +63,20 @@
     .practice-panel h3{font-size:23px;margin:0 0 18px}.practice-step p{margin:0;color:#d0c4bc;font-size:14px}
     .disclaimer{font-size:12px;color:#aa9da7;max-width:720px;margin-top:24px}
     @media(max-width:800px){.practice{grid-template-columns:1fr;gap:25px}}
+  
+    .free-tools{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .tool-card{padding:28px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(245,232,219,.10),rgba(245,232,219,.045));box-shadow:0 16px 40px rgba(8,5,12,.15)}
+    .tool-card h3{font-size:22px;margin:12px 0}.tool-card p{color:#c2b6ad;font-size:14px}
+    .tool-card label{display:block;font-size:13px;color:#d9cbd5;margin:12px 0 6px}
+    .tool-card input,.tool-card select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(239,225,210,.22);background:rgba(20,14,25,.42);color:#f5eee5;font:inherit}
+    .tool-action{border:0;border-radius:999px;padding:12px 18px;background:#eadbc9;color:#35263d;font:600 14px Manrope,sans-serif;cursor:pointer;margin-top:14px}
+    .tool-result{font-size:13px;color:#e1c9e8;margin-top:12px;min-height:20px}
+    .checkline{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:#e4d9df;font-size:14px}
+    .checkline input{width:auto;margin-top:4px;accent-color:#c6a9cf}
+    .social-callout{margin-top:24px;padding:28px;border-radius:24px;background:linear-gradient(120deg,#493451,#302438);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .social-callout p{margin:6px 0 0;color:#d5c8cf;font-size:14px}
+    @media(max-width:800px){.free-tools{grid-template-columns:1fr}.social-callout{display:block}.social-callout .btn{margin-top:14px}}
+
   </style>
 </head>
 <body>
@@ -117,9 +131,70 @@
         <div class="practice-step"><span class="step-num">4</span><p><strong>Завершите без спешки.</strong><br>Заметьте, как вы себя чувствуете сейчас. Не нужно добиваться какого-то особого результата.</p></div>
       </div>
     </div></section>
+
+    <section class="content" id="free-tools" style="padding-top:0"><div class="wrap">
+      <div class="section-head"><div class="kicker">Бесплатные инструменты</div><h2>Попробуй заботу о себе на практике</h2><p>Небольшие инструменты, которые помогут лучше замечать свои привычки. Данные дневника сохраняются только в этом браузере на твоём устройстве.</p></div>
+      <div class="free-tools">
+        <article class="tool-card">
+          <div class="icon">☾</div><h3>Мой дневник сна</h3><p>Запиши, сколько ты спал(а), и оцени своё утреннее состояние. Начни замечать закономерности, а не гнаться за идеальными цифрами.</p>
+          <label for="sleep-hours">Сколько часов ты спал(а)?</label><input id="sleep-hours" type="number" min="0" max="24" step="0.5" placeholder="Например, 7.5">
+          <label for="sleep-mood">Как ты чувствуешь себя утром?</label><select id="sleep-mood"><option value="">Выбери состояние</option><option>Отлично</option><option>Хорошо</option><option>Нейтрально</option><option>Устал(а)</option><option>Очень устал(а)</option></select>
+          <button class="tool-action" id="save-sleep">Сохранить запись</button><div class="tool-result" id="sleep-result" aria-live="polite"></div>
+        </article>
+        <article class="tool-card">
+          <div class="icon">✧</div><h3>Ритуал на сегодня</h3><p>Выбери несколько простых действий для спокойного завершения дня. Не обязательно выполнять всё — достаточно одного небольшого шага.</p>
+          <label class="checkline"><input type="checkbox"> Приглушить яркий свет вечером</label>
+          <label class="checkline"><input type="checkbox"> Отложить телефон хотя бы на 10 минут</label>
+          <label class="checkline"><input type="checkbox"> Подготовить комфортное место для отдыха</label>
+          <label class="checkline"><input type="checkbox"> Сделать короткую практику расслабления</label>
+          <label class="checkline"><input type="checkbox"> Выделить минуту на спокойное дыхание</label>
+          <div class="tool-result" id="ritual-result" aria-live="polite">Отмечено: 0 из 5</div>
+        </article>
+        <article class="tool-card">
+          <div class="icon">◎</div><h3>Какой отдых тебе ближе?</h3><p>Ответь на один вопрос — получи идею для небольшой wellness-паузы.</p>
+          <label for="rest-style">Что тебе сейчас нужнее всего?</label><select id="rest-style"><option value="">Выбери вариант</option><option value="quiet">Тишина и меньше стимулов</option><option value="body">Расслабить тело</option><option value="mind">Освободить голову от мыслей</option><option value="energy">Мягко восстановить энергию</option></select>
+          <button class="tool-action" id="get-rest">Подобрать практику</button><div class="tool-result" id="rest-result" aria-live="polite"></div>
+        </article>
+        <article class="tool-card">
+          <div class="icon">♡</div><h3>Карточка напоминания</h3><p>Небольшая мысль, к которой можно вернуться в течение дня.</p>
+          <div style="font:600 23px/1.35 Manrope,sans-serif;margin:22px 0;color:#eadbc9" id="daily-quote">Отдых — не награда за продуктивность. Это одна из основ заботы о себе.</div>
+          <button class="tool-action" id="new-quote">Другая мысль</button>
+          <button class="tool-action" id="copy-quote" style="background:transparent;color:#eadbc9;border:1px solid var(--line)">Скопировать</button><div class="tool-result" id="quote-result" aria-live="polite"></div>
+        </article>
+      </div>
+      <div class="social-callout"><div><div class="kicker" style="color:#cbb6d9">Продолжим вместе</div><h3 style="font:700 24px Manrope;margin:8px 0">Новые практики — в Instagram</h3><p>Короткие медитации, идеи вечерних ритуалов и новые материалы проекта. Подпишись, чтобы не пропустить продолжение.</p></div><a class="btn" href="#start">Скоро здесь будет наш Instagram ↗</a></div>
+    </div></section>
+
     <section class="content" id="about" style="padding-top:0"><div class="wrap"><div class="banner"><div><div class="kicker" style="color:#cbb6d9">СОН ПО НАУКЕ</div><h2>Пусть забота о себе станет естественной частью жизни.</h2><p>Мы создаём пространство, где наука о сне, медитация и wellness встречаются в понятных материалах и бережных практиках.</p></div><a class="btn" href="#start">Следить за развитием ↗</a></div></div></section>
     <section id="start" class="content" style="padding-top:0"><div class="wrap section-head"><div class="kicker">Продолжение следует</div><h2>Библиотека уже начинает наполняться</h2><p>Читайте научно-популярные материалы и пробуйте короткие практики осознанности. Новые темы и аудиосессии будут появляться постепенно.</p><div class="actions"><a class="btn" href="article-sleep.html">Первая статья ↗</a><a class="btn secondary" href="meditation.html">Вечерняя медитация ↗</a></div></div></section>
   </main>
   <footer><div class="wrap foot"><a class="brand" href="#">СОН <span>ПО НАУКЕ</span></a><span>© 2026 Сон по науке. Информация носит образовательный характер.</span></div></footer>
+
+<script>
+(function(){
+  const save = document.getElementById('save-sleep');
+  if(save) save.addEventListener('click', function(){
+    const hours = Number(document.getElementById('sleep-hours').value);
+    const mood = document.getElementById('sleep-mood').value;
+    const out = document.getElementById('sleep-result');
+    if(!Number.isFinite(hours) || hours <= 0 || hours > 24 || !mood){out.textContent='Укажи продолжительность сна и своё состояние.';return;}
+    const key='son-po-nauke-sleep-log';
+    let entries=[]; try{entries=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+    entries.push({date:new Date().toLocaleDateString('ru-RU'),hours,mood});
+    localStorage.setItem(key,JSON.stringify(entries.slice(-30)));
+    const avg=entries.reduce((s,e)=>s+e.hours,0)/entries.length;
+    out.textContent='Запись сохранена. Записей: '+entries.length+'. Средняя продолжительность по дневнику: '+avg.toFixed(1)+' ч.';
+  });
+  const checks=[...document.querySelectorAll('#free-tools .checkline input')];
+  function updateChecks(){const n=checks.filter(c=>c.checked).length;const el=document.getElementById('ritual-result');if(el)el.textContent='Отмечено: '+n+' из '+checks.length+'. Маленькие шаги тоже имеют значение.'}
+  checks.forEach(c=>c.addEventListener('change',updateChecks));
+  const ideas={quiet:'Попробуй на 3 минуты выключить уведомления, устроиться удобно и просто послушать окружающую тишину.',body:'Попробуй мягко расслабить плечи, кисти и мышцы лица. Не нужно растягиваться через усилие.',mind:'Запиши одну мысль, которая крутится в голове, и отложи решение до более подходящего времени.',energy:'Сделай короткую спокойную прогулку или потянись в комфортном темпе, если это тебе подходит.'};
+  document.getElementById('get-rest')?.addEventListener('click',function(){const v=document.getElementById('rest-style').value;document.getElementById('rest-result').textContent=ideas[v]||'Сначала выбери, какая поддержка тебе сейчас нужна.'});
+  const quotes=['Отдых — не награда за продуктивность. Это одна из основ заботы о себе.','Не обязательно менять всё сразу. Начни с одного спокойного шага.','Осознанная пауза тоже может быть частью хорошего дня.','Тебе не нужно заслуживать право на отдых.'];
+  document.getElementById('new-quote')?.addEventListener('click',function(){const q=quotes[Math.floor(Math.random()*quotes.length)];document.getElementById('daily-quote').textContent=q;document.getElementById('quote-result').textContent=''});
+  document.getElementById('copy-quote')?.addEventListener('click',async function(){const q=document.getElementById('daily-quote').textContent;try{await navigator.clipboard.writeText(q);document.getElementById('quote-result').textContent='Скопировано.'}catch(e){document.getElementById('quote-result').textContent='Выдели текст карточки и скопируй его вручную.'}});
+})();
+</script>
+
 </body>
 </html>
