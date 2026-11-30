@@ -150,6 +150,10 @@
     .sleep-bar{width:min(100%,28px);min-height:3px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#d5b8df,#8c70a1)}
     .sleep-bar-day{font-size:10px;color:#aa9da7}
     .sleep-log-note{font-size:11px;color:#9f929e;margin:12px 0 0}
+    .sleep-log-form select{min-width:150px;max-width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(239,225,210,.2);background:#30243a;color:#f5eee5;font:500 13px Manrope,sans-serif}
+    .sleep-ratings{grid-template-columns:1fr 1fr;margin-top:12px}
+    .sleep-ratings .sleep-average strong{font-size:23px}
+    @media(max-width:520px){.sleep-log-form label{width:100%}.sleep-log-form input,.sleep-log-form select{width:100%}.sleep-ratings{grid-template-columns:1fr 1fr}}
     @media(max-width:520px){.sleep-log{padding:15px}.sleep-stats{grid-template-columns:1fr}.sleep-chart{gap:5px}}
     @media(max-width:520px){.progress-calendar{padding:14px 10px}.calendar-days{gap:5px}.calendar-day{padding:9px 2px}.calendar-day .cal-name{font-size:9px}.calendar-day .cal-date{font-size:15px}}
 .personal-plan{display:none;margin-top:22px;padding:26px;border-radius:24px;border:1px solid rgba(213,184,223,.28);background:linear-gradient(145deg,rgba(213,184,223,.13),rgba(245,232,219,.045))}
@@ -276,11 +280,19 @@
           <div class="sleep-log-form">
             <label for="sleep-hours">Сколько часов сна?</label>
             <input id="sleep-hours" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="Например, 7.5">
+            <label for="sleep-quality">Как спалось?</label>
+            <select id="sleep-quality"><option value="">Оценка сна</option><option value="1">1 · Очень плохо</option><option value="2">2 · Не очень</option><option value="3">3 · Нормально</option><option value="4">4 · Хорошо</option><option value="5">5 · Отлично</option></select>
+            <label for="morning-energy">Как чувствуешь себя утром?</label>
+            <select id="morning-energy"><option value="">Самочувствие</option><option value="1">1 · Совсем без сил</option><option value="2">2 · Устал(а)</option><option value="3">3 · Обычно</option><option value="4">4 · Бодро</option><option value="5">5 · Очень хорошо</option></select>
             <button type="button" id="save-sleep-entry">Сохранить за сегодня</button>
           </div>
           <div class="sleep-stats">
-            <div class="sleep-average"><span>Среднее за 7 дней</span><strong id="sleep-average">—</strong><span id="sleep-count">Пока нет записей</span></div>
+            <div class="sleep-average"><span>Средняя продолжительность · 7 дней</span><strong id="sleep-average">—</strong><span id="sleep-count">Пока нет записей</span></div>
             <div><div class="sleep-chart" id="sleep-chart" aria-label="График продолжительности сна за последние семь дней"></div></div>
+          </div>
+          <div class="sleep-stats sleep-ratings">
+            <div class="sleep-average"><span>Средняя оценка сна</span><strong id="quality-average">—</strong><span>По шкале от 1 до 5</span></div>
+            <div class="sleep-average"><span>Утреннее самочувствие</span><strong id="energy-average">—</strong><span>По шкале от 1 до 5</span></div>
           </div>
           <p class="sleep-log-note" id="sleep-log-message" aria-live="polite">Данные сохраняются только в этом браузере на твоём устройстве. Это дневник наблюдений, не медицинская оценка.</p>
         </div>
@@ -465,10 +477,14 @@
   function renderSleepStats(){
     const chart=document.getElementById('sleep-chart');if(!chart)return;chart.replaceChildren();
     const now=new Date(),today=localDateKey(now),recent=[];
-    for(let offset=6;offset>=0;offset--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-offset),key=localDateKey(d);const entry=sleepEntries.find(x=>x.date===key);recent.push({date:d,key,hours:entry?entry.hours:null});}
+    for(let offset=6;offset>=0;offset--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-offset),key=localDateKey(d);const entry=sleepEntries.find(x=>x.date===key);recent.push({date:d,key,hours:entry?entry.hours:null,quality:entry?.quality,energy:entry?.energy});}
     const recorded=recent.filter(x=>x.hours!==null),avg=recorded.length?recorded.reduce((sum,x)=>sum+x.hours,0)/recorded.length:null;
+    const ratings=recent.filter(x=>Number.isInteger(x.quality)&&x.quality>=1&&x.quality<=5),energies=recent.filter(x=>Number.isInteger(x.energy)&&x.energy>=1&&x.energy<=5);
+    const mean=items=>items.length?(items.reduce((sum,x)=>sum+x,0)/items.length).toFixed(1).replace('.',',')+'/5':'—';
     document.getElementById('sleep-average').textContent=avg===null?'—':avg.toFixed(1).replace('.',',')+' ч';
     document.getElementById('sleep-count').textContent=recorded.length?('Записей: '+recorded.length+' из 7 дней'):'Пока нет записей';
+    document.getElementById('quality-average').textContent=mean(ratings.map(x=>x.quality));
+    document.getElementById('energy-average').textContent=mean(energies.map(x=>x.energy));
     recent.forEach(item=>{
       const wrap=document.createElement('div');wrap.className='sleep-bar-wrap';
       const value=document.createElement('span');value.className='sleep-bar-value';value.textContent=item.hours===null?'':item.hours.toLocaleString('ru-RU')+'ч';
@@ -476,13 +492,15 @@
       const day=document.createElement('span');day.className='sleep-bar-day';day.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'short'}).format(item.date).replace('.','');
       wrap.append(value,bar,day);chart.appendChild(wrap);
     });
-    const input=document.getElementById('sleep-hours'),todayEntry=sleepEntries.find(x=>x.date===today);if(todayEntry&&document.activeElement!==input)input.value=todayEntry.hours;
+    const input=document.getElementById('sleep-hours'),todayEntry=sleepEntries.find(x=>x.date===today);
+    if(todayEntry){if(document.activeElement!==input)input.value=todayEntry.hours;document.getElementById('sleep-quality').value=todayEntry.quality||'';document.getElementById('morning-energy').value=todayEntry.energy||'';}
   }
   document.getElementById('save-sleep-entry')?.addEventListener('click',()=>{
-    const input=document.getElementById('sleep-hours'),hours=Number(input.value),message=document.getElementById('sleep-log-message');
-    if(input.value.trim()===''||!Number.isFinite(hours)||hours<0||hours>24){message.textContent='Введи число от 0 до 24 часов.';return;}
-    const date=localDateKey(new Date());sleepEntries=sleepEntries.filter(x=>x.date!==date);sleepEntries.push({date,hours});sleepEntries.sort((a,b)=>a.date.localeCompare(b.date));
-    try{localStorage.setItem(sleepLogKey,JSON.stringify(sleepEntries));message.textContent='Запись за сегодня сохранена. Можно обновлять её в течение дня.';}catch(e){message.textContent='Не удалось сохранить запись в этом браузере.';}
+    const input=document.getElementById('sleep-hours'),hours=Number(input.value),quality=Number(document.getElementById('sleep-quality').value),energy=Number(document.getElementById('morning-energy').value),message=document.getElementById('sleep-log-message');
+    if(input.value.trim()===''||!Number.isFinite(hours)||hours<0||hours>24){message.textContent='Введи продолжительность сна от 0 до 24 часов.';return;}
+    if(!Number.isInteger(quality)||quality<1||quality>5||!Number.isInteger(energy)||energy<1||energy>5){message.textContent='Пожалуйста, оцени качество сна и утреннее самочувствие.';return;}
+    const date=localDateKey(new Date());sleepEntries=sleepEntries.filter(x=>x.date!==date);sleepEntries.push({date,hours,quality,energy});sleepEntries.sort((a,b)=>a.date.localeCompare(b.date));
+    try{localStorage.setItem(sleepLogKey,JSON.stringify(sleepEntries));message.textContent='Запись за сегодня сохранена. Теперь можно отслеживать не только часы сна, но и свои ощущения.';}catch(e){message.textContent='Не удалось сохранить запись в этом браузере.';}
     renderSleepStats();
   });
   function renderProgram(){
