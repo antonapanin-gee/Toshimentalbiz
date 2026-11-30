@@ -121,6 +121,19 @@
     .program-controls button{border:1px solid rgba(239,225,210,.24);border-radius:999px;padding:10px 16px;background:transparent;color:#f5eee5;font:600 13px Manrope,sans-serif;cursor:pointer}
     .program-controls button.primary{background:#eadbc9;color:#35263d;border-color:transparent}
     .program-note{font-size:12px;color:#aa9da7;margin-top:18px}
+    .progress-calendar{margin:22px 0 24px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:20px;background:rgba(20,14,25,.20)}
+    .progress-calendar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+    .progress-calendar-head strong{font:700 15px Manrope,sans-serif;color:#eadbc9}
+    .progress-calendar-head span{font-size:12px;color:#aa9da7}
+    .calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:15px}
+    .calendar-day{min-width:0;text-align:center;padding:10px 4px 9px;border:1px solid rgba(239,225,210,.12);border-radius:13px;background:rgba(245,232,219,.035)}
+    .calendar-day.today{border-color:rgba(213,184,223,.5);background:rgba(213,184,223,.09)}
+    .calendar-day .cal-name{display:block;font-size:10px;color:#aa9da7;text-transform:uppercase;letter-spacing:.04em}
+    .calendar-day .cal-date{display:block;margin:4px 0;font:700 17px Manrope,sans-serif;color:#f2e8df}
+    .calendar-day .cal-mark{display:block;font-size:11px;color:#a99ca7;min-height:15px}
+    .calendar-day.completed .cal-mark{color:#c6dfc2}
+    .calendar-summary{margin:12px 0 0;color:#c2b6ad;font-size:12px}
+    @media(max-width:520px){.progress-calendar{padding:14px 10px}.calendar-days{gap:5px}.calendar-day{padding:9px 2px}.calendar-day .cal-name{font-size:9px}.calendar-day .cal-date{font-size:15px}}
 .personal-plan{display:none;margin-top:22px;padding:26px;border-radius:24px;border:1px solid rgba(213,184,223,.28);background:linear-gradient(145deg,rgba(213,184,223,.13),rgba(245,232,219,.045))}
     .personal-plan.visible{display:block}
     .plan-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;margin:18px 0}
@@ -233,6 +246,11 @@
           <button class="program-day" data-day="4" aria-pressed="false"><span>05</span>Среда</button>
           <button class="program-day" data-day="5" aria-pressed="false"><span>06</span>Режим</button>
           <button class="program-day" data-day="6" aria-pressed="false"><span>07</span>План</button>
+        </div>
+        <div class="progress-calendar" aria-label="Календарь активности за последние семь дней">
+          <div class="progress-calendar-head"><strong>Твой ритм за неделю</strong><span>Последние 7 дней</span></div>
+          <div class="calendar-days" id="program-calendar"></div>
+          <p class="calendar-summary" id="calendar-summary" aria-live="polite">Отмечай задания по мере прохождения — здесь будет видна твоя активность за неделю.</p>
         </div>
         <div class="program-detail" aria-live="polite">
           <div class="kicker" id="program-day-kicker">День 1 · Осознанное наблюдение</div>
@@ -389,11 +407,26 @@
     {kicker:'День 7 · Личный план',title:'Собери то, что действительно работает',intro:'За неделю ты попробовал(а) несколько небольших шагов. Сегодня важно не выполнить всё, а выбрать то, что оказалось полезным именно тебе.',points:['Какие два действия помогли чувствовать себя спокойнее?','Что оказалось неудобным или не подошло?','Какой один шаг ты готов(а) повторять на следующей неделе?'],task:'Составь свой короткий вечерний план из двух-трёх реалистичных действий и сохрани его в заметках.',tip:'Программа не заканчивается идеальным результатом. Её смысл — помочь тебе лучше понять собственные привычки и продолжить с подходящего темпа.'}
   ];
   const programKey='son-po-nauke-seven-day-progress';
-  let programState={done:[],selected:0};
-  try{const saved=JSON.parse(localStorage.getItem(programKey)||'null');if(saved&&Array.isArray(saved.done))programState={done:saved.done.filter(n=>Number.isInteger(n)&&n>=0&&n<7),selected:Number.isInteger(saved.selected)&&saved.selected>=0&&saved.selected<7?saved.selected:0};}catch(e){}
+  let programState={done:[],selected:0,history:[]};
+  try{const saved=JSON.parse(localStorage.getItem(programKey)||'null');if(saved&&Array.isArray(saved.done))programState={done:saved.done.filter(n=>Number.isInteger(n)&&n>=0&&n<7),selected:Number.isInteger(saved.selected)&&saved.selected>=0&&saved.selected<7?saved.selected:0,history:Array.isArray(saved.history)?saved.history.filter(x=>x&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date)&&Number.isInteger(x.day)&&x.day>=0&&x.day<7):[]};}catch(e){}
   const dayButtons=[...document.querySelectorAll('.program-day')];
   const progressLabel=document.getElementById('program-progress-label');
   function saveProgram(){try{localStorage.setItem(programKey,JSON.stringify(programState));}catch(e){}}
+  function localDateKey(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return y+'-'+m+'-'+d;}
+  function renderProgramCalendar(){
+    const host=document.getElementById('program-calendar');if(!host)return;
+    host.replaceChildren();const today=new Date(),todayKey=localDateKey(today);let activeDays=0,totalTasks=0;
+    for(let offset=6;offset>=0;offset--){
+      const date=new Date(today.getFullYear(),today.getMonth(),today.getDate()-offset),key=localDateKey(date);
+      const count=programState.history.filter(x=>x.date===key).length;if(count){activeDays++;totalTasks+=count;}
+      const cell=document.createElement('div');cell.className='calendar-day'+(key===todayKey?' today':'')+(count?' completed':'');
+      const name=document.createElement('span');name.className='cal-name';name.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'short'}).format(date).replace('.','');
+      const num=document.createElement('span');num.className='cal-date';num.textContent=String(date.getDate());
+      const mark=document.createElement('span');mark.className='cal-mark';mark.textContent=count?(count+' '+(count===1?'задание':count<5?'задания':'заданий')):'—';
+      cell.append(name,num,mark);host.appendChild(cell);
+    }
+    document.getElementById('calendar-summary').textContent=activeDays?('Активность: '+activeDays+' из 7 дней · выполнено заданий: '+totalTasks+'. Продолжай в удобном темпе.'):'Отмечай задания по мере прохождения — здесь будет видна твоя активность за неделю.';
+  }
   function renderProgram(){
     const i=programState.selected,d=programDays[i];if(!d)return;
     document.getElementById('program-day-kicker').textContent=d.kicker;
@@ -411,10 +444,17 @@
     document.getElementById('program-next').textContent=i===6?'Вернуться к первому дню':'Следующий день →';
   }
   dayButtons.forEach(b=>b.addEventListener('click',()=>{programState.selected=Number(b.dataset.day);saveProgram();renderProgram();}));
-  document.getElementById('program-day-complete')?.addEventListener('change',e=>{const i=programState.selected;programState.done=e.target.checked?[...new Set([...programState.done,i])]:programState.done.filter(n=>n!==i);saveProgram();renderProgram();});
+  document.getElementById('program-day-complete')?.addEventListener('change',e=>{
+    const i=programState.selected,dayKey=localDateKey(new Date());
+    programState.done=e.target.checked?[...new Set([...programState.done,i])]:programState.done.filter(n=>n!==i);
+    programState.history=programState.history.filter(x=>!(x.date===dayKey&&x.day===i));
+    if(e.target.checked)programState.history.push({date:dayKey,day:i});
+    saveProgram();renderProgram();renderProgramCalendar();
+  });
   document.getElementById('program-prev')?.addEventListener('click',()=>{programState.selected=Math.max(0,programState.selected-1);saveProgram();renderProgram();});
   document.getElementById('program-next')?.addEventListener('click',()=>{programState.selected=programState.selected===6?0:programState.selected+1;saveProgram();renderProgram();});
   renderProgram();
+  renderProgramCalendar();
 
   const personalPlanKey='son-po-nauke-personal-evening-plan';
   const personalPlanPanel=document.getElementById('personal-plan');
