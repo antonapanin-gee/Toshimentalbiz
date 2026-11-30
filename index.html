@@ -21,6 +21,36 @@
     footer{padding:32px 0 45px;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:25px}
     @media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:48px 0 60px;gap:35px}.visual{min-height:360px}.orb{width:210px;height:210px}.orbit{width:310px}.cards{grid-template-columns:1fr}.trust{gap:18px}.banner{padding:34px;display:block}.banner .btn{margin-top:12px}section.content{padding:70px 0}}
     @media(max-width:480px){.wrap{width:min(100% - 32px,1160px)}header{padding:18px 0}.hero{padding-top:36px}h1{font-size:43px}.lead{font-size:16px}.visual{min-height:320px}.fc1{top:24px;left:14px}.fc2{right:12px;bottom:28px}.float-card{padding:11px 13px}.banner{padding:27px}}
+  
+    /* Warm Luxury redesign — deep plum, warm beige and soft lavender */
+    :root{--ink:#f5eee5;--muted:#c2b6ad;--paper:#211a27;--white:#302638;--purple:#c6a9cf;--deep:#3b2b46;--lav:#55415e;--line:rgba(239,225,210,.16);--shadow:0 24px 70px rgba(8,5,12,.32)}
+    body{background:radial-gradient(ellipse at 78% 8%,rgba(111,78,123,.22),transparent 34%),var(--paper);color:var(--ink)}
+    header{padding:20px 0;position:sticky;top:0;z-index:20;background:rgba(33,26,39,.72);backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+    .brand{color:#f5eee5}.brand span{color:#d4b9dc}.navlinks{color:#d1c5ce}
+    .nav-cta,.btn{background:#e9d9c7;color:#34263c;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+    .nav-cta:hover,.btn:hover{background:#d9c2dc;color:#302238}
+    .btn.secondary{background:rgba(239,225,210,.07);color:#f5eee5;border:1px solid rgba(239,225,210,.25);box-shadow:none}
+    .eyebrow{border-color:rgba(220,195,225,.3);color:#dec5e5;background:rgba(116,83,128,.14)}
+    .dot{background:#d6b5df;box-shadow:0 0 14px rgba(214,181,223,.8)}
+    h1 em{color:#d5b8df}.lead{color:#d0c4bc}.note{color:#b6a9a3}
+    .visual{background:linear-gradient(145deg,#574260,#3e2d49 58%,#292132);border:1px solid rgba(239,225,210,.18)}
+    .orb{background:radial-gradient(circle at 35% 30%,#fff5e8 0 8%,#e5d1df 38%,#9d7da9 78%);box-shadow:inset -22px -28px 50px rgba(42,25,51,.25),0 35px 70px rgba(0,0,0,.35)}
+    .orbit{border-color:rgba(245,230,218,.45)}
+    .float-card{background:rgba(244,231,218,.84);color:#382b3d;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(22px);box-shadow:0 12px 34px rgba(10,5,15,.22)}
+    .trust{color:#c9bdb5;border-color:var(--line)}.trust span:before{color:#d6b5df}
+    section.content{scroll-margin-top:90px}
+    .kicker{color:#d5b8df}
+    .section-head p{color:#c2b6ad}
+    .card{background:linear-gradient(145deg,rgba(245,232,219,.10),rgba(245,232,219,.045));border:1px solid rgba(239,225,210,.16);box-shadow:0 16px 40px rgba(8,5,12,.16);backdrop-filter:blur(18px);transition:transform .25s,border-color .25s,background .25s}
+    .card:hover{transform:translateY(-5px);border-color:rgba(213,184,223,.42);background:linear-gradient(145deg,rgba(245,232,219,.14),rgba(245,232,219,.06))}
+    .icon{background:rgba(213,184,223,.17);color:#e1c9e8;border:1px solid rgba(213,184,223,.16)}
+    .card p{color:#c2b6ad}
+    .banner{background:linear-gradient(125deg,#493451,#302438);border:1px solid rgba(239,225,210,.16);box-shadow:var(--shadow)}
+    .banner p{color:#d5c8cf}.banner .btn{background:#eadbc9;color:#35263d}
+    footer{color:#b8aca5}.foot{border-color:var(--line)}
+    @media(max-width:800px){header{padding:16px 0}.nav-cta{padding:11px 15px;font-size:12px}}
+    @media(prefers-reduced-motion:no-preference){.visual{animation:softGlow 9s ease-in-out infinite alternate}@keyframes softGlow{from{box-shadow:0 24px 70px rgba(8,5,12,.25)}to{box-shadow:0 28px 80px rgba(108,76,120,.25)}}}
+
   </style>
 </head>
 <body>
