@@ -152,6 +152,8 @@
     .sleep-log-note{font-size:11px;color:#9f929e;margin:12px 0 0}
     .sleep-log-form select{min-width:150px;max-width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(239,225,210,.2);background:#30243a;color:#f5eee5;font:500 13px Manrope,sans-serif}
     .sleep-ratings{grid-template-columns:1fr 1fr;margin-top:12px}
+    .sleep-insight{margin-top:14px;padding:15px 17px;border:1px solid rgba(213,184,223,.2);border-radius:15px;background:rgba(213,184,223,.07);color:#d8cbd5;font-size:13px;line-height:1.6}
+    .sleep-insight strong{color:#eadbc9}
     .sleep-ratings .sleep-average strong{font-size:23px}
     @media(max-width:520px){.sleep-log-form label{width:100%}.sleep-log-form input,.sleep-log-form select{width:100%}.sleep-ratings{grid-template-columns:1fr 1fr}}
     @media(max-width:520px){.sleep-log{padding:15px}.sleep-stats{grid-template-columns:1fr}.sleep-chart{gap:5px}}
@@ -294,6 +296,7 @@
             <div class="sleep-average"><span>Средняя оценка сна</span><strong id="quality-average">—</strong><span>По шкале от 1 до 5</span></div>
             <div class="sleep-average"><span>Утреннее самочувствие</span><strong id="energy-average">—</strong><span>По шкале от 1 до 5</span></div>
           </div>
+          <div class="sleep-insight" id="sleep-insight" aria-live="polite">Когда появятся несколько записей, здесь будет небольшое наблюдение по твоим оценкам сна и самочувствия.</div>
           <p class="sleep-log-note" id="sleep-log-message" aria-live="polite">Данные сохраняются только в этом браузере на твоём устройстве. Это дневник наблюдений, не медицинская оценка.</p>
         </div>
         <div class="program-detail" aria-live="polite">
@@ -335,7 +338,7 @@
       <div class="free-tools">
         <article class="tool-card">
           <div class="icon">☾</div><h3>Мой дневник сна</h3><p>Запиши, сколько ты спал(а), и оцени своё утреннее состояние. Начни замечать закономерности, а не гнаться за идеальными цифрами.</p>
-          <label for="sleep-hours">Сколько часов ты спал(а)?</label><input id="sleep-hours" type="number" min="0" max="24" step="0.5" placeholder="Например, 7.5">
+          <label for="sleep-hours-quick">Сколько часов ты спал(а)?</label><input id="sleep-hours-quick" type="number" min="0" max="24" step="0.5" placeholder="Например, 7.5">
           <label for="sleep-mood">Как ты чувствуешь себя утром?</label><select id="sleep-mood"><option value="">Выбери состояние</option><option>Отлично</option><option>Хорошо</option><option>Нейтрально</option><option>Устал(а)</option><option>Очень устал(а)</option></select>
           <button class="tool-action" id="save-sleep">Сохранить запись</button><div class="tool-result" id="sleep-result" aria-live="polite"></div>
         </article>
@@ -485,6 +488,19 @@
     document.getElementById('sleep-count').textContent=recorded.length?('Записей: '+recorded.length+' из 7 дней'):'Пока нет записей';
     document.getElementById('quality-average').textContent=mean(ratings.map(x=>x.quality));
     document.getElementById('energy-average').textContent=mean(energies.map(x=>x.energy));
+    const insight=document.getElementById('sleep-insight');
+    if(insight){
+      if(recorded.length<3||ratings.length<3||energies.length<3){
+        insight.textContent='Для более полезного наблюдения добавь хотя бы три записи. Одна ночь не показывает устойчивую закономерность.';
+      }else{
+        const qAvg=ratings.reduce((sum,x)=>sum+x.quality,0)/ratings.length;
+        const eAvg=energies.reduce((sum,x)=>sum+x.energy,0)/energies.length;
+        const diff=Math.abs(qAvg-eAvg);
+        if(diff<0.6)insight.innerHTML='<strong>Пока показатели близки.</strong> В твоих записях качество сна и утреннее самочувствие в среднем идут рядом. Продолжай наблюдать за динамикой.';
+        else if(qAvg>eAvg)insight.innerHTML='<strong>Сон оценивается лучше, чем утро.</strong> Даже при неплохой оценке ночи ты можешь просыпаться уставшим(ей). Обрати внимание на регулярность режима и дневное самочувствие.';
+        else insight.innerHTML='<strong>Утро ощущается лучше, чем сама ночь.</strong> Возможно, субъективное качество сна и бодрость утром для тебя не всегда совпадают — это нормально, продолжай отмечать свои ощущения.';
+      }
+    }
     recent.forEach(item=>{
       const wrap=document.createElement('div');wrap.className='sleep-bar-wrap';
       const value=document.createElement('span');value.className='sleep-bar-value';value.textContent=item.hours===null?'':item.hours.toLocaleString('ru-RU')+'ч';
@@ -565,7 +581,7 @@
 
   const save = document.getElementById('save-sleep');
   if(save) save.addEventListener('click', function(){
-    const hours = Number(document.getElementById('sleep-hours').value);
+    const hours = Number(document.getElementById('sleep-hours-quick').value);
     const mood = document.getElementById('sleep-mood').value;
     const out = document.getElementById('sleep-result');
     if(!Number.isFinite(hours) || hours <= 0 || hours > 24 || !mood){out.textContent='Укажи продолжительность сна и своё состояние.';return;}
