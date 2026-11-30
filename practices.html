@@ -28,6 +28,8 @@ function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60)
 function stopTimer(){if(interval)clearInterval(interval);interval=null}
 function begin(id){current=sessions[id];stepIndex=0;remaining=current.seconds;stopTimer();speechSynthesis?.cancel();$("session").classList.add("active");$("session-meta").textContent=current.meta;$("session-title").textContent=current.title;$("timer").textContent=fmt(remaining);showStep();$("session").scrollIntoView({behavior:"smooth",block:"center"});interval=setInterval(()=>{remaining--;if(remaining<=0){remaining=0;stopTimer()}$("timer").textContent=fmt(remaining)},1000)}
 document.querySelectorAll("[data-practice]").forEach(b=>b.addEventListener("click",()=>begin(b.dataset.practice)));
+const requestedPractice=new URLSearchParams(window.location.search).get("practice");
+if(requestedPractice && sessions[requestedPractice]){begin(requestedPractice);}
 $("play").addEventListener("click",()=>{if(!current)return;if(!("speechSynthesis"in window)){ $("instruction").textContent+=" Озвучивание не поддерживается этим браузером.";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(current.steps[stepIndex]);u.lang="ru-RU";u.rate=.86;const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith("ru"));if(v)u.voice=v;speechSynthesis.speak(u)});
 $("pause").addEventListener("click",()=>{if("speechSynthesis"in window&&speechSynthesis.speaking)speechSynthesis.pause()});
 $("stop").addEventListener("click",()=>{if("speechSynthesis"in window)speechSynthesis.cancel();stopTimer();if(current){stepIndex=(stepIndex+1)%current.steps.length;remaining=current.seconds;$("timer").textContent=fmt(remaining);showStep()}});
