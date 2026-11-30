@@ -77,6 +77,25 @@
     .social-callout p{margin:6px 0 0;color:#d5c8cf;font-size:14px}
     @media(max-width:800px){.free-tools{grid-template-columns:1fr}.social-callout{display:block}.social-callout .btn{margin-top:14px}}
 
+
+    /* Interactive sleep support selector */
+    .sleep-helper{padding:34px;border-radius:30px;border:1px solid rgba(239,225,210,.18);background:linear-gradient(145deg,rgba(245,232,219,.11),rgba(245,232,219,.035));box-shadow:var(--shadow)}
+    .sleep-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+    .sleep-option{width:100%;text-align:left;padding:19px;border:1px solid rgba(239,225,210,.18);border-radius:18px;background:rgba(20,14,25,.24);color:var(--ink);font:inherit;cursor:pointer;transition:.2s}
+    .sleep-option:hover,.sleep-option[aria-pressed="true"]{border-color:#d5b8df;background:rgba(213,184,223,.13);transform:translateY(-2px)}
+    .sleep-option .option-icon{display:block;font-size:25px;margin-bottom:9px}
+    .sleep-option strong{display:block;font:700 16px Manrope,sans-serif;margin-bottom:5px}
+    .sleep-option span:last-child{display:block;color:#c2b6ad;font-size:13px}
+    .sleep-result{display:none;margin-top:20px;padding:25px;border-radius:22px;background:rgba(213,184,223,.09);border:1px solid rgba(213,184,223,.24)}
+    .sleep-result.visible{display:block}
+    .sleep-result h3{font-size:24px;margin:8px 0 12px}
+    .sleep-result p,.sleep-result li{color:#d0c4bc;font-size:14px}
+    .sleep-result ul{padding-left:20px}
+    .sleep-result .result-time{display:inline-block;color:#e1c9e8;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .sleep-reset{margin-top:10px;border:1px solid rgba(239,225,210,.25);border-radius:999px;padding:10px 16px;background:transparent;color:#f5eee5;font:600 13px Manrope,sans-serif;cursor:pointer}
+    .sleep-helper-note{font-size:12px;color:#aa9da7;margin:18px 0 0}
+    @media(max-width:600px){.sleep-helper{padding:22px}.sleep-options{grid-template-columns:1fr}.sleep-option{padding:16px}}
+
   </style>
 </head>
 <body>
@@ -125,6 +144,29 @@
         <article class="card article-card"><div class="article-tag">Практики · 2–5 минут</div><h3>Библиотека медитаций и дыхания</h3><p>Четыре короткие практики: дыхание, Body Scan, вечерняя медитация и спокойное начало утра.</p><a class="read-link" href="practices.html">Выбрать практику ↗</a></article>
       </div>
     </div></section>
+
+    <section class="content" id="sleep-helper" style="padding-top:0"><div class="wrap">
+      <div class="section-head"><div class="kicker">Персональный навигатор</div><h2>Что мешает тебе уснуть?</h2><p>Выбери то, что больше всего похоже на твою сегодняшнюю ситуацию. Мы предложим небольшой следующий шаг — без диагнозов, давления и обещаний мгновенного результата.</p></div>
+      <div class="sleep-helper">
+        <div class="kicker">Что происходит сейчас?</div>
+        <div class="sleep-options" role="group" aria-label="Выберите трудность со сном">
+          <button class="sleep-option" type="button" data-sleep-issue="falling" aria-pressed="false"><span class="option-icon">🌙</span><strong>Долго не могу уснуть</strong><span>Лежу, ворочаюсь, сон не приходит</span></button>
+          <button class="sleep-option" type="button" data-sleep-issue="thoughts" aria-pressed="false"><span class="option-icon">🧠</span><strong>Не могу остановить мысли</strong><span>Прокручиваю события и переживания</span></button>
+          <button class="sleep-option" type="button" data-sleep-issue="waking" aria-pressed="false"><span class="option-icon">⏰</span><strong>Просыпаюсь среди ночи</strong><span>Трудно снова заснуть после пробуждения</span></button>
+          <button class="sleep-option" type="button" data-sleep-issue="tired" aria-pressed="false"><span class="option-icon">☁️</span><strong>Просыпаюсь без сил</strong><span>Даже после сна не чувствую себя отдохнувшим</span></button>
+        </div>
+        <div class="sleep-result" id="sleep-helper-result" aria-live="polite" aria-atomic="true">
+          <span class="result-time" id="sleep-result-time"></span>
+          <h3 id="sleep-result-title"></h3>
+          <p id="sleep-result-intro"></p>
+          <ul id="sleep-result-steps"></ul>
+          <p id="sleep-result-extra"></p>
+          <button class="sleep-reset" type="button" id="sleep-helper-reset">Выбрать другую ситуацию</button>
+        </div>
+        <p class="sleep-helper-note">Это образовательные рекомендации для самоподдержки, а не медицинская диагностика или лечение. Если проблемы со сном повторяются, заметно влияют на самочувствие или сопровождаются сильной дневной сонливостью, стоит обсудить их с врачом.</p>
+      </div>
+    </div></section>
+
     <section class="content" id="practice" style="padding-top:0"><div class="wrap practice">
       <div class="section-head"><div class="kicker">Минута для себя</div><h2>Небольшая пауза — уже практика</h2><p>Не нужно специального оборудования или подготовки. Устройтесь удобно и уделите несколько минут вниманию к себе.</p><p class="disclaimer">Это общеознакомительное упражнение на осознанность, а не лечение бессонницы или тревожного расстройства. Если наблюдение за дыханием вызывает дискомфорт, просто вернитесь к обычному дыханию или завершите практику.</p></div>
       <div class="practice-panel"><h3>Мягкое завершение дня</h3>
@@ -175,6 +217,72 @@
 
 <script>
 (function(){
+
+  const sleepGuidance = {
+    falling: {
+      time:'Практика на 5 минут',
+      title:'Сними с себя задачу «обязательно уснуть»',
+      intro:'Чем сильнее мы стараемся заставить себя заснуть, тем больше можем напрягаться. Попробуй переключить цель с засыпания на спокойный отдых.',
+      steps:[
+        'Устройся удобно и позволь дыханию идти естественно — не нужно делать глубокие вдохи специально.',
+        'Последовательно обрати внимание на точки опоры тела: затылок, плечи, спину, ноги.',
+        'Если сон не приходит и ты начинаешь раздражаться, не смотри постоянно на часы. При длительном бодрствовании можно ненадолго встать, перейти в спокойное место и заняться чем-то тихим при приглушённом свете; возвращайся в кровать, когда снова появится сонливость.'
+      ],
+      extra:'На будущее: старайся поддерживать стабильное время подъёма и замечать, не мешают ли поздний кофеин, яркий свет или слишком ранний отход ко сну.'
+    },
+    thoughts: {
+      time:'Практика на 3–5 минут',
+      title:'Дай мыслям место — и отложи их',
+      intro:'Не нужно бороться с мыслями или пытаться полностью очистить голову. Можно заметить их и мягко вернуть внимание к настоящему моменту.',
+      steps:[
+        'Назови про себя происходящее: «Я замечаю, что сейчас думаю о…» — без оценки и критики.',
+        'Запиши на бумаге одну-две мысли или дела, которые боишься забыть. Рядом добавь самый маленький следующий шаг на завтра.',
+        'Переведи внимание на ощущения тела: почувствуй опору, температуру воздуха или звуки вокруг. Если дыхание комфортно, просто наблюдай за ним.'
+      ],
+      extra:'Если тревожные мысли часто мешают спать, попробуй выделять короткое «время для беспокойства» днём, а не решать всё ночью.'
+    },
+    waking: {
+      time:'Спокойный план на пробуждение',
+      title:'Не превращай пробуждение в борьбу',
+      intro:'Краткие пробуждения ночью бывают у многих людей. Важно не усиливать напряжение попытками немедленно уснуть.',
+      steps:[
+        'По возможности не проверяй время и не включай яркий экран.',
+        'Оставь свет приглушённым. Попробуй расслабить челюсть и плечи, замечая ощущения тела.',
+        'Если бодрствование затянулось и появляется раздражение, ненадолго встань и займись спокойным делом. Возвращайся в постель, когда почувствуешь сонливость.'
+      ],
+      extra:'Если пробуждения регулярные, обрати внимание на шум, температуру, алкоголь, кофеин, лекарства и другие возможные факторы. Частые пробуждения, храп с остановками дыхания или выраженная дневная сонливость — повод поговорить с врачом.'
+    },
+    tired: {
+      time:'Небольшая проверка привычек',
+      title:'Смотри не только на часы сна, но и на его качество',
+      intro:'Усталость утром может зависеть от регулярности режима, качества сна, стресса и состояния здоровья. Один показатель не объясняет всё.',
+      steps:[
+        'В течение недели отмечай время отхода ко сну и подъёма, ночные пробуждения и самочувствие утром.',
+        'Попробуй сохранять примерно одинаковое время подъёма, включая выходные.',
+        'По возможности получай дневной свет утром и оставляй время для спокойного перехода ко сну вечером.'
+      ],
+      extra:'Если усталость сохраняется несмотря на достаточную возможность спать, мешает повседневной жизни или сопровождается громким храпом/удушьем во сне, обсуди это с медицинским специалистом.'
+    }
+  };
+  const sleepButtons = document.querySelectorAll('[data-sleep-issue]');
+  sleepButtons.forEach(button => button.addEventListener('click',function(){
+    const data=sleepGuidance[this.dataset.sleepIssue];
+    if(!data)return;
+    sleepButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===this)));
+    document.getElementById('sleep-result-time').textContent=data.time;
+    document.getElementById('sleep-result-title').textContent=data.title;
+    document.getElementById('sleep-result-intro').textContent=data.intro;
+    const list=document.getElementById('sleep-result-steps');
+    list.replaceChildren(...data.steps.map(step=>{const li=document.createElement('li');li.textContent=step;return li;}));
+    document.getElementById('sleep-result-extra').textContent=data.extra;
+    document.getElementById('sleep-helper-result').classList.add('visible');
+    document.getElementById('sleep-helper-result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }));
+  document.getElementById('sleep-helper-reset')?.addEventListener('click',function(){
+    sleepButtons.forEach(item=>item.setAttribute('aria-pressed','false'));
+    document.getElementById('sleep-helper-result').classList.remove('visible');
+  });
+
   const save = document.getElementById('save-sleep');
   if(save) save.addEventListener('click', function(){
     const hours = Number(document.getElementById('sleep-hours').value);
