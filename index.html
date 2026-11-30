@@ -133,6 +133,24 @@
     .calendar-day .cal-mark{display:block;font-size:11px;color:#a99ca7;min-height:15px}
     .calendar-day.completed .cal-mark{color:#c6dfc2}
     .calendar-summary{margin:12px 0 0;color:#c2b6ad;font-size:12px}
+    .sleep-log{margin:18px 0 24px;padding:20px;border:1px solid var(--line);border-radius:20px;background:rgba(20,14,25,.20)}
+    .sleep-log h3{font:700 18px Manrope,sans-serif;color:#eadbc9;margin:0 0 6px}
+    .sleep-log-intro{font-size:13px;color:#b9acb5;margin:0 0 16px}
+    .sleep-log-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+    .sleep-log-form label{display:grid;gap:7px;color:#d9cbd5;font-size:12px}
+    .sleep-log-form input{width:118px;max-width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(239,225,210,.2);background:rgba(245,232,219,.06);color:#f5eee5;font:600 15px Manrope,sans-serif}
+    .sleep-log-form button{padding:11px 16px;border:0;border-radius:12px;background:#eadbc9;color:#35263d;font:700 13px Manrope,sans-serif;cursor:pointer}
+    .sleep-stats{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;margin-top:20px}
+    .sleep-average{padding:16px;border-radius:15px;background:rgba(213,184,223,.08);border:1px solid rgba(213,184,223,.16)}
+    .sleep-average span{display:block;color:#b9acb5;font-size:12px}
+    .sleep-average strong{display:block;margin-top:5px;color:#f2e8df;font:700 27px Manrope,sans-serif}
+    .sleep-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;min-height:112px}
+    .sleep-bar-wrap{display:flex;flex-direction:column;align-items:center;justify-content:end;height:112px;gap:6px}
+    .sleep-bar-value{font-size:10px;color:#cbbcc9;min-height:12px}
+    .sleep-bar{width:min(100%,28px);min-height:3px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#d5b8df,#8c70a1)}
+    .sleep-bar-day{font-size:10px;color:#aa9da7}
+    .sleep-log-note{font-size:11px;color:#9f929e;margin:12px 0 0}
+    @media(max-width:520px){.sleep-log{padding:15px}.sleep-stats{grid-template-columns:1fr}.sleep-chart{gap:5px}}
     @media(max-width:520px){.progress-calendar{padding:14px 10px}.calendar-days{gap:5px}.calendar-day{padding:9px 2px}.calendar-day .cal-name{font-size:9px}.calendar-day .cal-date{font-size:15px}}
 .personal-plan{display:none;margin-top:22px;padding:26px;border-radius:24px;border:1px solid rgba(213,184,223,.28);background:linear-gradient(145deg,rgba(213,184,223,.13),rgba(245,232,219,.045))}
     .personal-plan.visible{display:block}
@@ -251,6 +269,20 @@
           <div class="progress-calendar-head"><strong>Твой ритм за неделю</strong><span>Последние 7 дней</span></div>
           <div class="calendar-days" id="program-calendar"></div>
           <p class="calendar-summary" id="calendar-summary" aria-live="polite">Отмечай задания по мере прохождения — здесь будет видна твоя активность за неделю.</p>
+        </div>
+        <div class="sleep-log" id="sleep-tracker">
+          <h3>Дневник продолжительности сна</h3>
+          <p class="sleep-log-intro">Запиши, сколько примерно ты спал(а) прошлой ночью. Через несколько дней здесь появится наглядная динамика.</p>
+          <div class="sleep-log-form">
+            <label for="sleep-hours">Сколько часов сна?</label>
+            <input id="sleep-hours" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="Например, 7.5">
+            <button type="button" id="save-sleep-entry">Сохранить за сегодня</button>
+          </div>
+          <div class="sleep-stats">
+            <div class="sleep-average"><span>Среднее за 7 дней</span><strong id="sleep-average">—</strong><span id="sleep-count">Пока нет записей</span></div>
+            <div><div class="sleep-chart" id="sleep-chart" aria-label="График продолжительности сна за последние семь дней"></div></div>
+          </div>
+          <p class="sleep-log-note" id="sleep-log-message" aria-live="polite">Данные сохраняются только в этом браузере на твоём устройстве. Это дневник наблюдений, не медицинская оценка.</p>
         </div>
         <div class="program-detail" aria-live="polite">
           <div class="kicker" id="program-day-kicker">День 1 · Осознанное наблюдение</div>
@@ -427,6 +459,32 @@
     }
     document.getElementById('calendar-summary').textContent=activeDays?('Активность: '+activeDays+' из 7 дней · выполнено заданий: '+totalTasks+'. Продолжай в удобном темпе.'):'Отмечай задания по мере прохождения — здесь будет видна твоя активность за неделю.';
   }
+  const sleepLogKey='son-po-nauke-sleep-duration-log';
+  let sleepEntries=[];
+  try{const raw=JSON.parse(localStorage.getItem(sleepLogKey)||'[]');if(Array.isArray(raw))sleepEntries=raw.filter(x=>x&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date)&&Number.isFinite(x.hours)&&x.hours>=0&&x.hours<=24);}catch(e){}
+  function renderSleepStats(){
+    const chart=document.getElementById('sleep-chart');if(!chart)return;chart.replaceChildren();
+    const now=new Date(),today=localDateKey(now),recent=[];
+    for(let offset=6;offset>=0;offset--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-offset),key=localDateKey(d);const entry=sleepEntries.find(x=>x.date===key);recent.push({date:d,key,hours:entry?entry.hours:null});}
+    const recorded=recent.filter(x=>x.hours!==null),avg=recorded.length?recorded.reduce((sum,x)=>sum+x.hours,0)/recorded.length:null;
+    document.getElementById('sleep-average').textContent=avg===null?'—':avg.toFixed(1).replace('.',',')+' ч';
+    document.getElementById('sleep-count').textContent=recorded.length?('Записей: '+recorded.length+' из 7 дней'):'Пока нет записей';
+    recent.forEach(item=>{
+      const wrap=document.createElement('div');wrap.className='sleep-bar-wrap';
+      const value=document.createElement('span');value.className='sleep-bar-value';value.textContent=item.hours===null?'':item.hours.toLocaleString('ru-RU')+'ч';
+      const bar=document.createElement('div');bar.className='sleep-bar';bar.style.height=item.hours===null?'3px':Math.max(4,item.hours/12*68)+'px';bar.title=item.hours===null?'Нет записи':item.hours+' часа';
+      const day=document.createElement('span');day.className='sleep-bar-day';day.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'short'}).format(item.date).replace('.','');
+      wrap.append(value,bar,day);chart.appendChild(wrap);
+    });
+    const input=document.getElementById('sleep-hours'),todayEntry=sleepEntries.find(x=>x.date===today);if(todayEntry&&document.activeElement!==input)input.value=todayEntry.hours;
+  }
+  document.getElementById('save-sleep-entry')?.addEventListener('click',()=>{
+    const input=document.getElementById('sleep-hours'),hours=Number(input.value),message=document.getElementById('sleep-log-message');
+    if(input.value.trim()===''||!Number.isFinite(hours)||hours<0||hours>24){message.textContent='Введи число от 0 до 24 часов.';return;}
+    const date=localDateKey(new Date());sleepEntries=sleepEntries.filter(x=>x.date!==date);sleepEntries.push({date,hours});sleepEntries.sort((a,b)=>a.date.localeCompare(b.date));
+    try{localStorage.setItem(sleepLogKey,JSON.stringify(sleepEntries));message.textContent='Запись за сегодня сохранена. Можно обновлять её в течение дня.';}catch(e){message.textContent='Не удалось сохранить запись в этом браузере.';}
+    renderSleepStats();
+  });
   function renderProgram(){
     const i=programState.selected,d=programDays[i];if(!d)return;
     document.getElementById('program-day-kicker').textContent=d.kicker;
@@ -455,6 +513,7 @@
   document.getElementById('program-next')?.addEventListener('click',()=>{programState.selected=programState.selected===6?0:programState.selected+1;saveProgram();renderProgram();});
   renderProgram();
   renderProgramCalendar();
+  renderSleepStats();
 
   const personalPlanKey='son-po-nauke-personal-evening-plan';
   const personalPlanPanel=document.getElementById('personal-plan');
