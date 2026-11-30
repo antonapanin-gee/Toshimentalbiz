@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1eb">
+  <meta name="description" content="Сон по науке — понятные знания о сне, восстановлении и ментальном благополучии.">
+  <title>Сон по науке — сон, восстановление и wellbeing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#292333;--muted:#77717e;--paper:#f6f1eb;--white:#fffdfa;--purple:#69517f;--deep:#40304f;--lav:#e9e0ef;--line:rgba(64,48,79,.12);--shadow:0 24px 70px rgba(65,48,78,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    header{padding:24px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font:800 18px Manrope,sans-serif;letter-spacing:-.7px}.brand span{color:var(--purple)}.navlinks{display:flex;gap:30px;color:#625b69;font-size:14px}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 21px;background:var(--deep);color:white;font-weight:600;font-size:14px;transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);background:var(--purple)}
+    .hero{padding:76px 0 86px;display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}.eyebrow{display:inline-flex;gap:9px;align-items:center;padding:7px 13px;border:1px solid var(--line);border-radius:99px;color:var(--purple);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#9b83b1}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.1}h1{font-size:clamp(44px,6vw,76px);font-weight:700;margin:23px 0}h1 em{font-style:normal;color:var(--purple)}.lead{max-width:540px;color:var(--muted);font-size:18px;line-height:1.7}.actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-top:30px}.btn.secondary{background:transparent;color:var(--deep);border:1px solid var(--line)}.note{font-size:12px;color:var(--muted);margin-top:17px}
+    .visual{min-height:460px;position:relative;border-radius:34px;background:linear-gradient(145deg,#e9e0ed,#d8c9df 58%,#c8b6d1);overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center}.orb{width:270px;height:270px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9ef 0 8%,#eee3ed 38%,#aa91b9 78%);box-shadow:inset -22px -28px 50px rgba(75,48,91,.17),0 35px 70px rgba(70,48,82,.22);position:relative}.orb:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;background:rgba(255,255,255,.48);filter:blur(2px);top:28px;left:40px}.orbit{position:absolute;width:390px;height:150px;border:1px solid rgba(255,255,255,.7);border-radius:50%;transform:rotate(-28deg)}.float-card{position:absolute;background:rgba(255,253,250,.78);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:18px;padding:15px 18px;box-shadow:0 12px 34px rgba(65,48,78,.12);font-size:13px}.float-card strong{display:block;font:700 18px Manrope}.fc1{top:55px;left:28px}.fc2{right:25px;bottom:65px}.spark{position:absolute;color:#fff;font-size:24px}.s1{top:105px;right:80px}.s2{bottom:90px;left:65px}
+    .trust{padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:60px;flex-wrap:wrap;color:#756e7b;font-size:13px}.trust span:before{content:"✦";color:var(--purple);margin-right:9px}
+    section.content{padding:100px 0}.section-head{max-width:650px;margin-bottom:42px}.kicker{color:var(--purple);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}h2{font-size:clamp(34px,4vw,52px);margin:13px 0 17px}.section-head p{color:var(--muted);font-size:17px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:27px;border:1px solid rgba(64,48,79,.09);border-radius:24px;background:rgba(255,253,250,.7);box-shadow:0 12px 36px rgba(65,48,78,.04)}.icon{width:45px;height:45px;border-radius:15px;background:var(--lav);display:grid;place-items:center;color:var(--purple);font-size:20px}.card h3{font-size:21px;margin:22px 0 10px}.card p{color:var(--muted);font-size:14px;margin:0}
+    .banner{padding:58px;border-radius:30px;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px}.banner h2{max-width:600px;margin:0}.banner p{color:#d8cddd;max-width:550px}.banner .btn{background:#f5eee8;color:var(--deep);white-space:nowrap}
+    footer{padding:32px 0 45px;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:25px}
+    @media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:48px 0 60px;gap:35px}.visual{min-height:360px}.orb{width:210px;height:210px}.orbit{width:310px}.cards{grid-template-columns:1fr}.trust{gap:18px}.banner{padding:34px;display:block}.banner .btn{margin-top:12px}section.content{padding:70px 0}}
+    @media(max-width:480px){.wrap{width:min(100% - 32px,1160px)}header{padding:18px 0}.hero{padding-top:36px}h1{font-size:43px}.lead{font-size:16px}.visual{min-height:320px}.fc1{top:24px;left:14px}.fc2{right:12px;bottom:28px}.float-card{padding:11px 13px}.banner{padding:27px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <a class="brand" href="#">СОН <span>ПО НАУКЕ</span></a>
+    <nav class="navlinks"><a href="#approach">Подход</a><a href="#topics">О чём говорим</a><a href="#about">О проекте</a></nav>
+    <a class="nav-cta" href="#start">Начать знакомство</a>
+  </div></header>
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow"><i class="dot"></i> Наука о сне и благополучии</div>
+        <h1>Лучше понимать сон.<br><em>Лучше чувствовать жизнь.</em></h1>
+        <p class="lead">Понятно и бережно разбираемся, как устроен сон, что помогает восстанавливаться и как заботиться о ментальном благополучии.</p>
+        <div class="actions"><a class="btn" href="#start">Узнать больше <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#approach">Наш подход</a></div>
+        <div class="note">Без магических обещаний. С опорой на знания и здравый смысл.</div>
+      </div>
+      <div class="visual" aria-label="Абстрактная иллюстрация спокойствия и восстановления"><div class="orbit"></div><div class="orb"></div><div class="float-card fc1">Ритм и привычки<strong>Маленькие шаги</strong></div><div class="float-card fc2">Фокус проекта<strong>Сон · Наука · Вы</strong></div><span class="spark s1">✧</span><span class="spark s2">✦</span></div>
+    </div>
+    <div class="wrap trust"><span>Научный подход</span><span>Понятный язык</span><span>Бережное отношение</span><span>Практика без крайностей</span></div>
+    <section class="content" id="approach"><div class="wrap">
+      <div class="section-head"><div class="kicker">Наш подход</div><h2>Наука, которую можно применять в жизни</h2><p>Сложные темы — простыми словами. Не обещаем мгновенных решений: помогаем разобраться и выбрать реалистичные шаги.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">◒</div><h3>Понимать сон</h3><p>Разбираемся в циклах сна, циркадных ритмах и факторах, которые влияют на качество отдыха.</p></article>
+        <article class="card"><div class="icon">✧</div><h3>Поддерживать себя</h3><p>Говорим о стрессе, восстановлении и повседневных привычках без чувства вины и давления.</p></article>
+        <article class="card"><div class="icon">⌁</div><h3>Действовать постепенно</h3><p>Ищем небольшие, устойчивые изменения, которые можно встроить в реальную жизнь.</p></article>
+      </div>
+    </div></section>
+    <section class="content" id="topics" style="padding-top:0"><div class="wrap">
+      <div class="section-head"><div class="kicker">Темы проекта</div><h2>Что будем исследовать вместе</h2><p>Это основа будущей библиотеки материалов и практических инструментов.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">☾</div><h3>Сон и биоритмы</h3><p>Как работает внутренние часы, почему важна регулярность и что влияет на засыпание.</p></article>
+        <article class="card"><div class="icon">♡</div><h3>Ментальное здоровье</h3><p>Связь сна, эмоционального состояния, стресса и ежедневного самочувствия.</p></article>
+        <article class="card"><div class="icon">✺</div><h3>Восстановление</h3><p>Среда, вечерние ритуалы и привычки, которые помогают создать условия для отдыха.</p></article>
+      </div>
+    </div></section>
+    <section class="content" id="about" style="padding-top:0"><div class="wrap"><div class="banner"><div><div class="kicker" style="color:#cbb6d9">СОН ПО НАУКЕ</div><h2>Забота о себе начинается с понимания.</h2><p>Мы создаём пространство, где знания о сне и ментальном благополучии становятся ближе, яснее и полезнее.</p></div><a class="btn" href="#start">Следить за развитием ↗</a></div></div></section>
+    <section id="start" class="content" style="padding-top:0"><div class="wrap section-head"><div class="kicker">Продолжение следует</div><h2>Это только начало</h2><p>Следующим этапом добавим реальные материалы, авторство, полезные инструменты и способы связи. Никакие медицинские рекомендации этот проект не заменяет.</p></div></section>
+  </main>
+  <footer><div class="wrap foot"><a class="brand" href="#">СОН <span>ПО НАУКЕ</span></a><span>© 2026 Сон по науке. Информация носит образовательный характер.</span></div></footer>
+</body>
+</html>
