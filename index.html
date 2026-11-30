@@ -97,12 +97,38 @@
     .sleep-helper-note{font-size:12px;color:#aa9da7;margin:18px 0 0}
     @media(max-width:600px){.sleep-helper{padding:22px}.sleep-options{grid-template-columns:1fr}.sleep-option{padding:16px}}
 
+
+    /* Seven-day sleep reset program */
+    .seven-program{padding:30px;border-radius:30px;border:1px solid rgba(239,225,210,.18);background:linear-gradient(145deg,rgba(245,232,219,.10),rgba(245,232,219,.035));box-shadow:var(--shadow)}
+    .program-top{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+    .program-progress{min-width:190px;flex:1;max-width:310px}
+    .program-progress-track{height:8px;border-radius:99px;background:rgba(239,225,210,.14);overflow:hidden;margin-top:9px}
+    .program-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a98bb8,#eadbc9);border-radius:99px;transition:width .25s}
+    .program-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:22px 0}
+    .program-day{border:1px solid var(--line);border-radius:16px;padding:13px 8px;background:rgba(20,14,25,.24);color:var(--ink);font:600 12px Manrope,sans-serif;cursor:pointer;text-align:center}
+    .program-day span{display:block;font-size:19px;margin-bottom:5px;color:#d5b8df}
+    .program-day[aria-pressed="true"]{border-color:#d5b8df;background:rgba(213,184,223,.14)}
+    .program-day.done{border-color:rgba(192,218,190,.42)}
+    .program-day.done span:after{content:" ✓";font-size:11px;color:#c6dfc2}
+    .program-detail{padding:26px;border-radius:22px;background:rgba(20,14,25,.25);border:1px solid var(--line)}
+    .program-detail h3{font-size:25px;margin:8px 0 12px}
+    .program-detail p,.program-detail li{color:#d0c4bc;font-size:14px}
+    .program-task{padding:17px 19px;border-radius:16px;background:rgba(213,184,223,.09);border:1px solid rgba(213,184,223,.2);margin:18px 0}
+    .program-task strong{display:block;color:#eadbc9;margin-bottom:5px}
+    .program-complete{display:flex;align-items:flex-start;gap:11px;margin-top:18px;color:#e4d9df;font-size:14px}
+    .program-complete input{margin-top:5px;accent-color:#c6a9cf}
+    .program-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .program-controls button{border:1px solid rgba(239,225,210,.24);border-radius:999px;padding:10px 16px;background:transparent;color:#f5eee5;font:600 13px Manrope,sans-serif;cursor:pointer}
+    .program-controls button.primary{background:#eadbc9;color:#35263d;border-color:transparent}
+    .program-note{font-size:12px;color:#aa9da7;margin-top:18px}
+    @media(max-width:760px){.program-days{grid-template-columns:repeat(4,minmax(0,1fr))}.seven-program{padding:22px}}
+
   </style>
 </head>
 <body>
   <header><div class="wrap nav">
     <a class="brand" href="#">СОН <span>ПО НАУКЕ</span></a>
-    <nav class="navlinks"><a href="#approach">Подход</a><a href="#topics">Направления</a><a href="#library">Материалы</a><a href="practices.html">Библиотека практик</a><a href="#practice">Практика</a><a href="#free-tools">Бесплатные инструменты</a></nav>
+    <nav class="navlinks"><a href="#approach">Подход</a><a href="#seven-days">7 дней сна</a><a href="#topics">Направления</a><a href="#library">Материалы</a><a href="practices.html">Библиотека практик</a><a href="#practice">Практика</a><a href="#free-tools">Бесплатные инструменты</a></nav>
     <a class="nav-cta" href="https://www.instagram.com/toshi.mental/" target="_blank" rel="noopener noreferrer">Наш Instagram ↗</a>
   </div></header>
   <main>
@@ -175,6 +201,36 @@
         <div class="practice-step"><span class="step-num">2</span><p><strong>Заметьте дыхание.</strong><br>Не меняйте его специально. Просто обратите внимание на вдох и выдох.</p></div>
         <div class="practice-step"><span class="step-num">3</span><p><strong>Вернитесь в настоящий момент.</strong><br>Если мысли отвлекают, мягко отметьте это и снова направьте внимание к ощущениям.</p></div>
         <div class="practice-step"><span class="step-num">4</span><p><strong>Завершите без спешки.</strong><br>Заметьте, как вы себя чувствуете сейчас. Не нужно добиваться какого-то особого результата.</p></div>
+      </div>
+    </div></section>
+
+
+    <section class="content" id="seven-days" style="padding-top:0"><div class="wrap">
+      <div class="section-head"><div class="kicker">Мягкий мини-курс · 7 дней</div><h2>7 дней к более спокойному сну</h2><p>Небольшие шаги, чтобы лучше замечать свои привычки и постепенно создавать подходящий именно тебе вечерний ритм. Проходи в собственном темпе — один день за раз.</p></div>
+      <div class="seven-program">
+        <div class="program-top"><div><div class="kicker">Твой путь восстановления</div><h3 style="font:700 22px Manrope;margin:8px 0 4px">Не идеально. Достаточно бережно.</h3><p style="margin:0;color:#c2b6ad;font-size:13px">Отметки сохраняются в этом браузере на твоём устройстве.</p></div>
+          <div class="program-progress"><strong id="program-progress-label">Пройдено 0 из 7 дней</strong><div class="program-progress-track"><div class="program-progress-fill" id="program-progress-fill"></div></div></div>
+        </div>
+        <div class="program-days" id="program-days" aria-label="Дни программы">
+          <button class="program-day" data-day="0" aria-pressed="true"><span>01</span>Наблюдать</button>
+          <button class="program-day" data-day="1" aria-pressed="false"><span>02</span>Ритуал</button>
+          <button class="program-day" data-day="2" aria-pressed="false"><span>03</span>Мысли</button>
+          <button class="program-day" data-day="3" aria-pressed="false"><span>04</span>Тело</button>
+          <button class="program-day" data-day="4" aria-pressed="false"><span>05</span>Среда</button>
+          <button class="program-day" data-day="5" aria-pressed="false"><span>06</span>Режим</button>
+          <button class="program-day" data-day="6" aria-pressed="false"><span>07</span>План</button>
+        </div>
+        <div class="program-detail" aria-live="polite">
+          <div class="kicker" id="program-day-kicker">День 1 · Осознанное наблюдение</div>
+          <h3 id="program-day-title">Сначала замечаем, а не меняем</h3>
+          <p id="program-day-intro">Сегодня не нужно ничего исправлять. Просто понаблюдай за тем, как проходит твой вечер и как ты чувствуешь себя утром.</p>
+          <ul id="program-day-points"><li>Примерно во сколько ты лёг(ла) и проснулся(ась)?</li><li>Что помогало расслабиться, а что отвлекало?</li><li>Как ты ощущал(а) себя утром — без оценок и критики?</li></ul>
+          <div class="program-task"><strong>Небольшое задание на сегодня</strong><span id="program-day-task">Запиши три короткие заметки: время сна, качество отдыха по собственным ощущениям и настроение утром.</span></div>
+          <p id="program-day-tip">Подсказка: не пытайся сделать вывод по одной ночи. Нам важны наблюдения и повторяющиеся закономерности.</p>
+          <label class="program-complete"><input type="checkbox" id="program-day-complete"><span>Я выполнил(а) задание этого дня</span></label>
+          <div class="program-controls"><button type="button" id="program-prev">← Предыдущий день</button><button type="button" class="primary" id="program-next">Следующий день →</button></div>
+        </div>
+        <p class="program-note">Программа носит образовательный характер и не заменяет медицинскую помощь. Если проблемы со сном сохраняются, заметно влияют на повседневную жизнь или сопровождаются сильной дневной сонливостью, храпом с остановками дыхания либо удушьем во сне, обсуди это с врачом.</p>
       </div>
     </div></section>
 
@@ -287,6 +343,43 @@
     sleepButtons.forEach(item=>item.setAttribute('aria-pressed','false'));
     document.getElementById('sleep-helper-result').classList.remove('visible');
   });
+
+
+  const programDays = [
+    {kicker:'День 1 · Осознанное наблюдение',title:'Сначала замечаем, а не меняем',intro:'Сегодня не нужно ничего исправлять. Просто понаблюдай за тем, как проходит твой вечер и как ты чувствуешь себя утром.',points:['Примерно во сколько ты лёг(ла) и проснулся(ась)?','Что помогало расслабиться, а что отвлекало?','Как ты ощущал(а) себя утром — без оценок и критики?'],task:'Запиши три короткие заметки: время сна, качество отдыха по собственным ощущениям и настроение утром.',tip:'Не пытайся сделать вывод по одной ночи. Нам важны наблюдения и повторяющиеся закономерности.'},
+    {kicker:'День 2 · Вечерний ритуал',title:'Создай мягкий переход ко сну',intro:'Мозгу и телу может быть легче переключаться на отдых, когда вечер становится немного предсказуемее.',points:['Выбери примерное время, когда начнёшь замедляться.','Приглуши свет и по возможности снизь поток уведомлений.','Подготовь одну приятную спокойную активность: чтение, душ или тихую музыку.'],task:'Выбери два небольших действия и повтори их сегодня вечером в комфортном темпе.',tip:'Ритуал не обязан быть длинным. Даже 10–15 минут могут стать понятным сигналом, что день подходит к завершению.'},
+    {kicker:'День 3 · Поток мыслей',title:'Выгрузи мысли из головы на бумагу',intro:'Не нужно заставлять себя перестать думать. Иногда помогает дать мыслям место и определить, к чему можно вернуться завтра.',points:['Запиши то, что сейчас занимает внимание.','Отметь, что из этого требует действия, а что пока не зависит от тебя.','Для одного дела выбери самый маленький следующий шаг на завтра.'],task:'Устрой короткую письменную паузу на 5 минут за некоторое время до сна.',tip:'Если письмо усиливает тревогу, остановись и выбери более нейтральное занятие. Подход должен поддерживать, а не создавать дополнительное напряжение.'},
+    {kicker:'День 4 · Расслабление тела',title:'Заметь напряжение и отпусти лишнее',intro:'После насыщенного дня напряжение может оставаться в плечах, лице или руках. Сегодня попробуем мягко обратить на это внимание.',points:['Устройся удобно сидя или лёжа.','Заметь челюсть, плечи, кисти и живот — не нужно ничего менять через силу.','Если комфортно, слегка напряги и отпусти отдельные группы мышц; можно просто представить, как они становятся мягче.'],task:'Выдели 3–5 минут на спокойное сканирование тела. Если ощущения неприятны, просто прекрати упражнение.',tip:'Расслабление — не экзамен. Необязательно почувствовать особый эффект.'},
+    {kicker:'День 5 · Пространство для сна',title:'Сделай спальню немного комфортнее',intro:'На отдых могут влиять свет, шум, температура и удобство. Не нужно покупать что-то новое — начни с того, что доступно.',points:['Заметь, не слишком ли ярко и шумно в комнате.','Проверь, комфортны ли температура, подушка и одеяло.','Убери один отвлекающий предмет или источник света, если это возможно.'],task:'Выбери одно небольшое изменение в спальне и посмотри, насколько оно тебе подходит.',tip:'Идеальные условия недостижимы и не обязательны. Важнее найти реалистичные улучшения для своей ситуации.'},
+    {kicker:'День 6 · Устойчивый ритм',title:'Найди удобную точку опоры в расписании',intro:'Регулярность времени подъёма помогает поддерживать внутренние биологические часы. Выбирай реалистичный ориентир, а не строгий режим.',points:['Определи время подъёма, которое подходит большинству твоих дней.','По возможности получай дневной свет в первой половине дня.','Обрати внимание, как поздний кофеин и длинный дневной сон влияют на твой вечер.'],task:'Выбери удобное время подъёма и попробуй придерживаться его в ближайшие несколько дней без жёсткого самоконтроля.',tip:'Если график сменный или сейчас сложный период, адаптируй шаг под свою реальность.'},
+    {kicker:'День 7 · Личный план',title:'Собери то, что действительно работает',intro:'За неделю ты попробовал(а) несколько небольших шагов. Сегодня важно не выполнить всё, а выбрать то, что оказалось полезным именно тебе.',points:['Какие два действия помогли чувствовать себя спокойнее?','Что оказалось неудобным или не подошло?','Какой один шаг ты готов(а) повторять на следующей неделе?'],task:'Составь свой короткий вечерний план из двух-трёх реалистичных действий и сохрани его в заметках.',tip:'Программа не заканчивается идеальным результатом. Её смысл — помочь тебе лучше понять собственные привычки и продолжить с подходящего темпа.'}
+  ];
+  const programKey='son-po-nauke-seven-day-progress';
+  let programState={done:[],selected:0};
+  try{const saved=JSON.parse(localStorage.getItem(programKey)||'null');if(saved&&Array.isArray(saved.done))programState={done:saved.done.filter(n=>Number.isInteger(n)&&n>=0&&n<7),selected:Number.isInteger(saved.selected)&&saved.selected>=0&&saved.selected<7?saved.selected:0};}catch(e){}
+  const dayButtons=[...document.querySelectorAll('.program-day')];
+  const progressLabel=document.getElementById('program-progress-label');
+  function saveProgram(){try{localStorage.setItem(programKey,JSON.stringify(programState));}catch(e){}}
+  function renderProgram(){
+    const i=programState.selected,d=programDays[i];if(!d)return;
+    document.getElementById('program-day-kicker').textContent=d.kicker;
+    document.getElementById('program-day-title').textContent=d.title;
+    document.getElementById('program-day-intro').textContent=d.intro;
+    const list=document.getElementById('program-day-points');list.replaceChildren(...d.points.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+    document.getElementById('program-day-task').textContent=d.task;
+    document.getElementById('program-day-tip').textContent='Подсказка: '+d.tip;
+    document.getElementById('program-day-complete').checked=programState.done.includes(i);
+    dayButtons.forEach((b,n)=>{b.setAttribute('aria-pressed',String(n===i));b.classList.toggle('done',programState.done.includes(n));});
+    progressLabel.textContent='Пройдено '+programState.done.length+' из 7 дней';
+    document.getElementById('program-progress-fill').style.width=(programState.done.length/7*100)+'%';
+    document.getElementById('program-prev').disabled=i===0;
+    document.getElementById('program-next').textContent=i===6?'Вернуться к первому дню':'Следующий день →';
+  }
+  dayButtons.forEach(b=>b.addEventListener('click',()=>{programState.selected=Number(b.dataset.day);saveProgram();renderProgram();}));
+  document.getElementById('program-day-complete')?.addEventListener('change',e=>{const i=programState.selected;programState.done=e.target.checked?[...new Set([...programState.done,i])]:programState.done.filter(n=>n!==i);saveProgram();renderProgram();});
+  document.getElementById('program-prev')?.addEventListener('click',()=>{programState.selected=Math.max(0,programState.selected-1);saveProgram();renderProgram();});
+  document.getElementById('program-next')?.addEventListener('click',()=>{programState.selected=programState.selected===6?0:programState.selected+1;saveProgram();renderProgram();});
+  renderProgram();
 
   const save = document.getElementById('save-sleep');
   if(save) save.addEventListener('click', function(){
