@@ -121,6 +121,20 @@
     .program-controls button{border:1px solid rgba(239,225,210,.24);border-radius:999px;padding:10px 16px;background:transparent;color:#f5eee5;font:600 13px Manrope,sans-serif;cursor:pointer}
     .program-controls button.primary{background:#eadbc9;color:#35263d;border-color:transparent}
     .program-note{font-size:12px;color:#aa9da7;margin-top:18px}
+.personal-plan{display:none;margin-top:22px;padding:26px;border-radius:24px;border:1px solid rgba(213,184,223,.28);background:linear-gradient(145deg,rgba(213,184,223,.13),rgba(245,232,219,.045))}
+    .personal-plan.visible{display:block}
+    .plan-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;margin:18px 0}
+    .plan-choice{display:flex;align-items:flex-start;gap:9px;color:#e4d9df;font-size:14px}
+    .plan-choice input{margin-top:5px;accent-color:#c6a9cf}
+    .plan-custom{width:100%;min-height:76px;margin-top:8px;padding:12px 14px;border:1px solid rgba(239,225,210,.22);border-radius:13px;background:rgba(20,14,25,.42);color:#f5eee5;font:inherit;resize:vertical}
+    .plan-output{display:none;margin-top:18px;padding:20px;border-radius:17px;background:rgba(20,14,25,.32);border:1px solid var(--line)}
+    .plan-output.visible{display:block}
+    .plan-output h4{font:700 17px Manrope,sans-serif;margin:0 0 10px;color:#eadbc9}
+    .plan-output ul{padding-left:20px;color:#e4d9df;font-size:14px}
+    .plan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .plan-actions button{border:1px solid rgba(239,225,210,.24);border-radius:999px;padding:11px 17px;background:#eadbc9;color:#35263d;font:600 13px Manrope,sans-serif;cursor:pointer}
+    .plan-status{font-size:13px;color:#d5b8df;margin-top:10px;min-height:20px}
+    @media(max-width:600px){.plan-choices{grid-template-columns:1fr}.personal-plan{padding:20px}}
     @media(max-width:760px){.program-days{grid-template-columns:repeat(4,minmax(0,1fr))}.seven-program{padding:22px}}
 
   </style>
@@ -230,6 +244,26 @@
           <label class="program-complete"><input type="checkbox" id="program-day-complete"><span>Я выполнил(а) задание этого дня</span></label>
           <div class="program-controls"><button type="button" id="program-prev">← Предыдущий день</button><button type="button" class="primary" id="program-next">Следующий день →</button></div>
         </div>
+
+        <div class="personal-plan" id="personal-plan">
+          <div class="kicker">Твой результат · личный план</div>
+          <h3 style="font:700 24px Manrope;margin:8px 0">Собери вечер, который подходит тебе</h3>
+          <p style="color:#c2b6ad;font-size:14px;margin:0">Ты прошёл(ла) все семь дней. Выбери 2–3 привычки, которые действительно хочется оставить. Это не список обязательств, а твоя удобная опора.</p>
+          <div class="plan-choices" id="plan-choices">
+            <label class="plan-choice"><input type="checkbox" value="За 15–30 минут до сна приглушить свет и снизить поток уведомлений">Приглушить свет и уведомления</label>
+            <label class="plan-choice"><input type="checkbox" value="Записать мысли и один небольшой шаг на завтра">Выгрузить мысли на бумагу</label>
+            <label class="plan-choice"><input type="checkbox" value="Уделить 3–5 минут мягкому расслаблению тела">Расслабить тело на 3–5 минут</label>
+            <label class="plan-choice"><input type="checkbox" value="Подготовить спальню: проверить свет, шум и комфортную температуру">Подготовить спальню к отдыху</label>
+            <label class="plan-choice"><input type="checkbox" value="Поддерживать реалистичное и регулярное время подъёма">Сохранять удобное время подъёма</label>
+            <label class="plan-choice"><input type="checkbox" value="Выбрать спокойное занятие для завершения дня">Выбрать спокойное занятие вместо ленты</label>
+          </div>
+          <label for="plan-custom" style="display:block;color:#d9cbd5;font-size:13px">Мой личный ритуал или важная заметка (необязательно)</label>
+          <textarea class="plan-custom" id="plan-custom" placeholder="Например: приготовить книгу у кровати и проветрить комнату"></textarea>
+          <div class="plan-actions"><button type="button" id="save-personal-plan">Сохранить мой план</button><button type="button" id="copy-personal-plan" style="background:transparent;color:#eadbc9">Скопировать план</button></div>
+          <div class="plan-status" id="plan-status" aria-live="polite"></div>
+          <div class="plan-output" id="plan-output" aria-live="polite"><h4>Мой спокойный вечер</h4><div id="plan-output-content"></div></div>
+        </div>
+
         <p class="program-note">Программа носит образовательный характер и не заменяет медицинскую помощь. Если проблемы со сном сохраняются, заметно влияют на повседневную жизнь или сопровождаются сильной дневной сонливостью, храпом с остановками дыхания либо удушьем во сне, обсуди это с врачом.</p>
       </div>
     </div></section>
@@ -371,6 +405,7 @@
     document.getElementById('program-day-complete').checked=programState.done.includes(i);
     dayButtons.forEach((b,n)=>{b.setAttribute('aria-pressed',String(n===i));b.classList.toggle('done',programState.done.includes(n));});
     progressLabel.textContent='Пройдено '+programState.done.length+' из 7 дней';
+    refreshPlanVisibility();
     document.getElementById('program-progress-fill').style.width=(programState.done.length/7*100)+'%';
     document.getElementById('program-prev').disabled=i===0;
     document.getElementById('program-next').textContent=i===6?'Вернуться к первому дню':'Следующий день →';
@@ -380,6 +415,36 @@
   document.getElementById('program-prev')?.addEventListener('click',()=>{programState.selected=Math.max(0,programState.selected-1);saveProgram();renderProgram();});
   document.getElementById('program-next')?.addEventListener('click',()=>{programState.selected=programState.selected===6?0:programState.selected+1;saveProgram();renderProgram();});
   renderProgram();
+
+  const personalPlanKey='son-po-nauke-personal-evening-plan';
+  const personalPlanPanel=document.getElementById('personal-plan');
+  const planChecks=[...document.querySelectorAll('#plan-choices input[type="checkbox"]')];
+  function currentPersonalPlan(){return {habits:planChecks.filter(x=>x.checked).map(x=>x.value),custom:document.getElementById('plan-custom').value.trim()};}
+  function renderPersonalPlan(plan){
+    const out=document.getElementById('plan-output-content');out.replaceChildren();
+    if(plan.habits.length){const ul=document.createElement('ul');plan.habits.forEach(h=>{const li=document.createElement('li');li.textContent=h;ul.appendChild(li);});out.appendChild(ul);}
+    if(plan.custom){const p=document.createElement('p');p.textContent='Моя заметка: '+plan.custom;p.style.color='#d0c4bc';out.appendChild(p);}
+    if(!plan.habits.length&&!plan.custom){const p=document.createElement('p');p.textContent='Пока не выбраны привычки. Можно вернуться и добавить то, что подходит именно тебе.';out.appendChild(p);}
+    document.getElementById('plan-output').classList.add('visible');
+  }
+  function planText(plan){return 'МОЙ СПОКОЙНЫЙ ВЕЧЕР\n\n'+(plan.habits.length?plan.habits.map((h,i)=>(i+1)+'. '+h).join('\n'):'Пока не выбраны привычки.')+(plan.custom?'\n\nМоя заметка: '+plan.custom:'')+'\n\nМой план гибкий: я могу менять его в зависимости от самочувствия и обстоятельств.';}
+  function refreshPlanVisibility(){personalPlanPanel.classList.toggle('visible',programState.done.length===7);}
+  try{const savedPlan=JSON.parse(localStorage.getItem(personalPlanKey)||'null');if(savedPlan&&Array.isArray(savedPlan.habits)){planChecks.forEach(x=>x.checked=savedPlan.habits.includes(x.value));document.getElementById('plan-custom').value=typeof savedPlan.custom==='string'?savedPlan.custom:'';renderPersonalPlan({habits:savedPlan.habits,custom:typeof savedPlan.custom==='string'?savedPlan.custom:''});}}catch(e){}
+  document.getElementById('save-personal-plan')?.addEventListener('click',()=>{
+    const plan=currentPersonalPlan();
+    if(plan.habits.length>3){document.getElementById('plan-status').textContent='Выбери не больше трёх основных привычек — так план будет легче выполнять.';return;}
+    if(!plan.habits.length&&!plan.custom){document.getElementById('plan-status').textContent='Выбери хотя бы одну привычку или добавь свою заметку.';return;}
+    try{localStorage.setItem(personalPlanKey,JSON.stringify(plan));document.getElementById('plan-status').textContent='Твой личный план сохранён на этом устройстве.';}catch(e){document.getElementById('plan-status').textContent='Не удалось сохранить автоматически. Скопируй план, чтобы не потерять его.';}
+    renderPersonalPlan(plan);
+  });
+  document.getElementById('copy-personal-plan')?.addEventListener('click',async()=>{
+    const plan=currentPersonalPlan();
+    if(!plan.habits.length&&!plan.custom){document.getElementById('plan-status').textContent='Сначала выбери привычки или добавь заметку.';return;}
+    try{await navigator.clipboard.writeText(planText(plan));document.getElementById('plan-status').textContent='План скопирован — его можно сохранить в заметках.';}
+    catch(e){renderPersonalPlan(plan);document.getElementById('plan-status').textContent='Не удалось скопировать автоматически. Твой план показан ниже — его можно выделить вручную.';}
+  });
+
+  refreshPlanVisibility();
 
   const save = document.getElementById('save-sleep');
   if(save) save.addEventListener('click', function(){
