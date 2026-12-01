@@ -174,7 +174,130 @@
     @media(max-width:600px){.plan-choices{grid-template-columns:1fr}.personal-plan{padding:20px}}
     @media(max-width:760px){.program-days{grid-template-columns:repeat(4,minmax(0,1fr))}.seven-program{padding:22px}}
 
-  </style>
+  
+/* VERSION 2 — warm editorial wellness design inspired by the supplied mockup */
+:root{--ink:#30243d;--muted:#625969;--paper:#f8eee6;--white:#fffaf5;--purple:#76509b;--deep:#3b294d;--lav:#eee1ee;--line:rgba(59,41,77,.13);--shadow:0 18px 48px rgba(65,43,72,.12)}
+html{background:#f8eee6}body{background:#f8eee6;color:#30243d;font-family:"DM Sans",sans-serif;line-height:1.55}
+.wrap{width:min(1160px,calc(100% - 52px))}
+header{position:relative;top:auto;background:rgba(250,242,235,.94);backdrop-filter:blur(16px);padding:16px 0;border-bottom:1px solid rgba(59,41,77,.08)}
+.brand{color:#382a48;font:800 16px Manrope,sans-serif;letter-spacing:-.5px}.brand span{color:#79579a}
+.navlinks{gap:20px;color:#51475a;font-size:12px}.navlinks a:hover{color:#79579a}
+.nav-cta,.btn{background:#76509b;color:#fffaf5;box-shadow:0 7px 18px rgba(91,57,117,.18);padding:12px 20px;font-size:13px}
+.nav-cta:hover,.btn:hover{background:#5d3e7d;color:#fff}
+.hero{width:100%;max-width:none;margin:0;padding:45px max(26px,calc((100vw - 1160px)/2)) 48px;grid-template-columns:.88fr 1.12fr;gap:35px;background:linear-gradient(110deg,#f7e9df 0%,#f4e5dd 47%,#e9dce5 100%);min-height:390px}
+.hero>div:first-child{max-width:520px;align-self:center}
+.eyebrow{border:0;background:rgba(255,255,255,.58);color:#73528d;font-size:10px;letter-spacing:.05em;padding:7px 12px}
+.dot{background:#8d6ba5;box-shadow:none}
+h1{font-size:clamp(39px,4.7vw,61px);line-height:1.05;letter-spacing:-.055em;color:#30243d;margin:18px 0}
+h1 em{color:#76509b}.lead{font-size:16px;line-height:1.55;color:#51475a;max-width:420px}
+.actions{margin-top:22px;gap:10px}.btn.secondary{background:rgba(255,255,255,.55);border:1px solid rgba(91,57,117,.16);color:#493653;box-shadow:none}
+.note{color:#796d7d;font-size:11px;margin-top:12px}
+.visual{min-height:330px;border-radius:22px;background-image:linear-gradient(90deg,rgba(248,238,230,.02),rgba(48,36,61,.03)),url("https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1400&q=85");background-size:cover;background-position:center 48%;box-shadow:0 18px 42px rgba(65,43,72,.13);border:1px solid rgba(255,255,255,.65);overflow:hidden}
+.visual>*{display:none}
+.trust{padding:20px 0;background:#f8eee6;border:0;gap:35px;color:#63576b;font-size:12px}
+.trust span:before{color:#8966a3}
+section.content{padding:66px 0;scroll-margin-top:30px}
+.section-head{max-width:760px;margin:0 auto 30px;text-align:center}
+.kicker{color:#8966a3;font-size:10px;letter-spacing:.13em}
+h2{font-size:clamp(27px,3.2vw,39px);color:#30243d;letter-spacing:-.045em;margin:10px 0}
+.section-head p{color:#6c6170;font-size:14px;max-width:680px;margin:0 auto}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{padding:22px;border:1px solid rgba(75,51,91,.09);border-radius:18px;background:rgba(255,250,245,.74);box-shadow:0 8px 24px rgba(65,43,72,.055);backdrop-filter:blur(10px)}
+.card:hover{transform:translateY(-3px);background:#fffaf5;border-color:rgba(118,80,155,.22)}
+.icon{width:42px;height:42px;border-radius:50%;background:#eee1ee;color:#76509b;border:0}
+.card h3{font-size:17px;color:#342842;margin:15px 0 7px}.card p{font-size:13px;color:#6b6170}
+.banner{border-radius:22px;background:linear-gradient(110deg,#392849,#514064);padding:38px;color:#fffaf5;box-shadow:0 18px 40px rgba(65,43,72,.16)}
+.banner h2{color:#fffaf5}.banner p{color:#e6dce9;font-size:14px}.banner .btn{background:#f7e9df;color:#3b294d}
+.practice-panel,.tool-card,.sleep-helper,.seven-program{background:#fffaf5;border:1px solid rgba(75,51,91,.1);box-shadow:0 12px 30px rgba(65,43,72,.06);color:#30243d}
+.practice-panel h3,.tool-card h3,.sleep-log h3,.program-detail h3{color:#382a48}
+.practice-step p,.tool-card p,.program-detail p,.program-detail li{color:#6b6170}
+.sleep-option,.program-day{background:#f8eee6;color:#30243d;border-color:rgba(75,51,91,.13)}
+.sleep-option span:last-child{color:#6b6170}
+.sleep-option:hover,.sleep-option[aria-pressed=true],.program-day[aria-pressed=true]{background:#eee1ee;border-color:#a88abb}
+.sleep-result,.program-task,.progress-calendar,.sleep-log,.program-detail{background:#f8f1ed;border-color:rgba(75,51,91,.12);color:#30243d}
+.sleep-result p,.sleep-result li,.sleep-insight{color:#625969}
+.sleep-result .result-time,.sleep-insight strong,.program-task strong,.progress-calendar-head strong{color:#76509b}
+.sleep-audio-link,.tool-action,.sleep-log-form button,.program-controls button.primary{background:#76509b;color:#fff}
+.sleep-reset,.program-controls button{color:#5b4568;border-color:rgba(75,51,91,.2)}
+.sleep-log-form label,.tool-card label,.checkline{color:#51475a}
+.sleep-log-form input,.sleep-log-form select,.tool-card input,.tool-card select{background:#fff;border-color:rgba(75,51,91,.18);color:#30243d}
+.sleep-average{background:#eee1ee;border-color:rgba(118,80,155,.14)}
+.sleep-average span,.calendar-day .cal-name,.calendar-day .cal-mark,.sleep-bar-day,.sleep-log-note{color:#786d7e}
+.sleep-average strong{color:#3b294d}
+.calendar-day{background:#fffaf5;border-color:rgba(75,51,91,.1)}
+.calendar-day .cal-date{color:#3b294d}
+.sleep-bar{background:linear-gradient(180deg,#a88abb,#76509b)}
+.sleep-insight{background:#f1e8f0;border-color:rgba(118,80,155,.15)}
+.disclaimer,.program-note,.sleep-helper-note{color:#817687}
+.social-callout{background:linear-gradient(110deg,#392849,#514064);border-radius:20px}
+.social-callout p{color:#e6dce9}
+footer{background:#f3e7df;color:#766a7a;padding:28px 0 35px}.foot{border-color:rgba(59,41,77,.12)}
+@media(max-width:800px){
+ .wrap{width:calc(100% - 34px)}header{padding:13px 0}.navlinks{display:none}
+ .hero{padding:35px 17px 24px;grid-template-columns:1fr;gap:22px}
+ .hero>div:first-child{max-width:100%;padding:0 4px}
+ .visual{min-height:270px;border-radius:18px;background-position:center}
+ h1{font-size:42px}.lead{font-size:15px}
+ .trust{gap:12px 22px;padding:16px 12px;font-size:11px}
+ section.content{padding:48px 0}
+ .cards{grid-template-columns:1fr 1fr}
+ .banner{padding:26px}
+}
+@media(max-width:520px){
+ .cards{grid-template-columns:1fr}
+ .visual{min-height:230px}
+ .nav-cta{padding:10px 13px;font-size:11px}
+ h1{font-size:38px}
+ .sleep-ratings{grid-template-columns:1fr}
+}
+
+
+/* Version 2 — warm editorial wellness direction, based on the supplied reference */
+:root{--ink:#30283d;--muted:#62596a;--paper:#f8eee5;--white:#fffaf5;--purple:#74539a;--deep:#382746;--lav:#eee2ef;--line:rgba(67,47,79,.14);--shadow:0 18px 48px rgba(67,47,79,.12)}
+body{background:#f8eee5;color:#30283d;font-family:"DM Sans",sans-serif}
+header{background:rgba(250,241,233,.93);backdrop-filter:blur(18px);border-bottom:1px solid rgba(67,47,79,.1)}
+.brand,.brand span{color:#382746}.navlinks{color:#51465b}
+.nav-cta,.btn{background:#74539a;color:#fff;box-shadow:0 8px 20px rgba(86,57,116,.18)}
+.nav-cta:hover,.btn:hover{background:#5c407c;color:#fff}
+.btn.secondary{background:rgba(255,255,255,.55);color:#493454;border:1px solid rgba(67,47,79,.16)}
+h1,h2,h3{color:#30283d}
+h1 em,.kicker,.article-tag{color:#74539a}
+.lead,.section-head p,.card p{color:#62596a}
+.eyebrow{background:rgba(255,255,255,.55);border-color:rgba(116,83,154,.2);color:#74539a}
+.visual{min-height:430px;border-radius:28px;background-image:linear-gradient(90deg,rgba(255,246,238,.08),rgba(49,34,59,.04)),url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABUOEBIQDRUSERIYFhUZHzQiHx0dH0AuMCY0TENQT0tDSUhUXnlmVFlyWkhJaY9qcnyAh4iHUWWUn5ODnXmEh4L/2wBDARYYGB8cHz4iIj6CVklWgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoL/wAARCACWANwDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAgMBBAUABv/EADIQAAICAQMCBAQGAgIDAAAAAAECAAMRBBIhMUETIlFhBTJxgRQjQlKRoSSxFfAzYtH/xAAYAQEBAQEBAAAAAAAAAAAAAAAAAQIDBP/EABwRAQEBAQADAQEAAAAAAAAAAAABEQISITFBUf/aAAwDAQACEQMRAD8A0jAMNoBnN1AYJhGCZQJkGSYJgQTInGQZUV9R1EWBGX9YKDJmkA6+UzH1A87TdZSVPExtVWQ7HBmdWxUHWauiGaJlgczY0C/48WpzGdd/5WgiHfxc31ggTcZqZ2IyuvILHgCKsvrU4XmNMTidiCLww4AyPWR447iNMFIhBlfpC8M4yTgesuphULw8fOdv+/4hbtvyDHv3izKJyi/KufdpBsfGA2B6DiRIgQZEmRCPdNFmMMAzzu4DE3WeGucRx4lay+vO0nJlQqvVB2OeMRxYYzM3VIy27hwJC6k23KhOFEI0WYKMk4Ep6zUOCFr5Jg6rUKy7ByIOkqL4Z+g6ShgLlQX6x+nXc+INwHEboRm2LfSye1tKAV6SjrtMorfibdSeWUfiKflP9J59uu2PI7fNNnQD/HmXty02tBS/4f5DzO3VcuZ7Y1yltQ/1j9PpTY3PlUdzLL6bZeS+Ceyx1tVtmn3KpFP6nXqfpLevyE5/azNZY1zfh9KpIHUiCnwiwKDY2D6CbWlqoqpBoAx/clm3Sbi+Mv1g26B6+VOZUZGDYPE9FYuRM/VUBgeOZqVm8/xQA2c5jG1BIGe0QSVO0yD6ibYWBYDGLW9h8ilvoJTDFSGE0dLeWrLV+V16gSyokaC4jLYT2MNfhrk8uAPpNDSjxKxYxyWjzgcCaMZyfDah8xLR66SlRgVr95ZwT7SMQY1SIBEcRAK+082uxLLkYlHV011gPjmaRETYit8wzGmMKy4OW8TOe0pVPi8nM1fiWnx+YBxMZ8Z95YxTFtxa3GRmX6hbqKgUbaBK3w/SG59x+Wa9GnWjIU8GUkJCuqAOcmWvhw/OitR1j/hePHOfSTr41PraqXIlD4mCKn45mtoyvIPWVtWE8ZjjOO05ePqVude8YWg+HChRbcoNhGQD2g6vXlG2J/UbrLHcsSxAHYCU/h+lOs1DO4/Jr5b/ANj6TUumYVa1jVkqCM/NZ6CXrNTWmnrrpYOqrjIPEZcSXwuABwBKNmgRLPENgrz1A7/aagt0acbDbXwp6iCVim1fh1CpOF/3Kz3s6+RsGBYc4MrXkYMWuqceW9cHs0m0gjMqaytSPPmRWM1t7Q7xufAkviunb3PJnSOV+kr8pzG6RbXs20qSSMH6Q9Fon1R8rbUB5JE9DpdJXp6wleAO5x1mpGQaWlkqRXboOglgACHhR3zBOewmlAxgE8xhDeoEHn90DcFbOcAZknS2YzxL1aBVAEPbPNOW/JjPWynBGDEuJsamoPWfUTJsmb6al0i6sNSSRmZF9VfPlE9C9edHumZXobNVYQnCjqx6Ca5p1Gfpia7VVeAZpmXKNBpdOc7PEcfqaFZfnhQoUe3WaxnWTqOojNLuQl1ODH3eHbwy4PqOsUqEHYvPpHU9LPp9Gs1NmoWpSBk8n2l+w43c5OJQAOiQvtBs7+sA/FKXXndu9JybU9Ze3hlVHLHkzR0dJ0fw1acfmN5m+plTR1C/4ioceVMvj/X9y3q/xFTnUhxtAI2ESxb9JrSxbDZtDFecHoJnai4Wuxz5h1jH1viP1I/csrMpNpdQMkYmgJBZeIui0VWlbeM/L7y5XUVTmJvoWxcESs2JLpaCjAEGU2bYChPynAheGax8+cesRZlj5ck+0qUndiwk9BLGj0b627c+RWDz7+07S6Ky99oBBPciek02lTT1BAOk3HPA0ULWgRFwB0AjSoHzGES3RRgQDWT1mwJsA6CLaxj3hMoHUxZIlQDMYGTDYiATKj2atkZhluJiDW3KMAicfiF/qP4nn9tY1rnCVsT6THtMGzXXWeVsH7RtNbYDajgHovczNlrfOQ7Tp4ulCHgd4Tba1FdYwB2EYTsrid4ClvTvLJiW6Re2xcdz1PtKbmTZYbHOT3gMZ0QuzgZHWctrKBcnzLOHPBiKWxe9Z6SVVlNdW19ocAs2Cqt0Epa2uqqwWkhy3I28CVdcoyr5wQcEyk+tdTtGc+pnLx/jflP16H4Jdv1V5bAIQQtZcz+Uniee0uuai8sMlXGGmr4yvWMHOZcxZdVtTUc5X7GTp7NwKsCGXrCdpAcdAMk9oU5rQqDJiRvuPl4X1MtJpwVBfBMkId3HlA6kyBPg1VgBhk/yYVOne2zbXWAvcntLFNJ1D7UG1R1aaAFdCBRxibk1m3C6NMlK4Xr3aGzIvUxNtrscL09ovZYecGdZHPR2akDhRK73se8YyY+YCAQn7ZWSWsJgF44qh7GAawekoWWg5hmsiAVb0lRsG3nJVSPpOwtjAKpBPpB0YS92Vj5R2HeW7Fq06/lrhiMZz0nCujtPWi2ALyw+Zv8A5DDeNqc/pSKoOylierRtYFdGf1PIOtsNj7RF6xhXXs/mNqULl27TP1dm8n3lCQ3JMLqvWAPacTzNIBjhoo8a5fdcw9UcJn1OICkNfu/auJlVXVJvWwe+ZkapcW468TZY5D+5mdqFH4ls+0F9laernJEvKh8PynBEUhAAEeu5vLWNxPaZrUmK5ss3hMEknAxNbS6TwlDPy56+0nSaVKPO+GtP9SwX2t7/AOpm1qCOKxk9ewiqq31DkLwP1N6Q6kbUWbR9z6TRrrWtAqDgTU5S0CViusJUNoHf1neEnfkw2IHUxD3jOFnSOYzhR0AiLLUHG7MXcXc8GJNR9ZqRNG1q9hFm36SDWYtkM0gjZBL+8WQwkEmAZaDugZkZlRs6PTfh69xJLnkmWLCGO49BB8QYxIB3IfUTg6IDGywJ6nEuY3Nx0HAlfTL52f0GBLRIqr3Ht0kCNZbsUVqe0zWO5oy5y7SK6WY8DJE0FkCCeksNTg8sB94lkUHG6VCLjuqbPbmID7KmY9TzG6oFEJ7GZt1hsda1kVYXioZ7mVbarLtYUrUkkCa1Xw5mrRnsCj0Al2qmqr5B9+5hGL/xepUgtt29yDnE0tJTXTXz9895bLgH19pU1aOFNi/L3HpMdRvmgtty5I4ECstbaK6+WP8AUp2WNkKvLMcATb+HaYaerJ5duWMTktWaKloq2j7n1kM7N8ohY3nnpD4A4E6fGFco7fMczvAHfiOJirHPQS6AZK16mV7XB4XGPrCZSepi2r9TNRCyT/0wef8AphlQIJwJUCQe5H8wCB6/1CJgMYEHZ7wTt7ASG5gcwjcFbdxJrRlJzjB7RLXt3DfxFtqhkc4nF0ammGEHucztUS2EEmk8KR0xK2ocl+OsAkprXJfnHWV7dSzZWpTj0US1YgFIQtju3vKVmoWtdlYxnoB1MoS5v252gexMGlbLmbcCgXqYV2QmGOXPQDtHD8jTLUfmPLfWAsKjv4TJlT3Mhfh2mpt37Cc+p4EKpsNkyzkMuT2lR1uEpCiVvEPTM620see0Sh3Pz0gW0G3kwbLQItrOMCVrmswSEY/QQF6akD4kT1BGV9ptqeiiY+hNmWtsRlPQAjtNKu0KhbvLnoWsgSc5lep9y726SfG37sdAJMEW2gHESbIsBrG4jRUFGWM0gGY4zFsY1/NwBxA8Jj2lCjAIjXXb1imcCVAscCKJnMxJgwOJg5nEyIRueI/sfcRTW4zvUH6iLLEdiJz2eImxuRMY3rTqI2/aLqUGws3QcxdVo8PAPQYk2vtpAXqeTMhGs1OCSYjSqctdZyx6e0MaW3UODtIUesurpUrTznPtCqdQ3WeK3Ren1g2+JY2QpOfaWzcowqKAJYUgrKjOq09rcbSPrLXgPs27gI0sRFmznrASdCD1cyV0daDliY3xMmKut4wIwQbK6ztRRCFgbtKLN5o+luMTWJp1j7RmLFyNwyidYeMdZVbIMYatsVKgIcYkV8ZVjwR1iUYRu0EQpqWonkQZMIhjyeBK1VZqsLdQY2+38vjvIAsuVTgcxL6lugMS/wB4stjrmaZEzljBPEE2AdBILE9sfWUTInfyfpOw56ACEcRjrxByv7R952xvWR4Z9YHoxpf3OTO/CVE8qJ06cddEfhalOQv9w14PCidOlDBnEq6hnYkDGJ06IlIRWzziWkDEAcTp01UDaGxxiVijZ6idOlhXBXHcQWRj3E6dKhRqbPUQkRh3E6dAZsY9xAaon0nToEeGw/bDAf2nToE4b2/mdtb2/mdOhUFD6LBNZ9FnToQBrY+kA0HrxOnQI8FvaQamHcTp0CPCb1Ejwm9ROnQP/9k=");background-size:cover;background-position:center 47%;box-shadow:0 22px 60px rgba(62,43,70,.16);border:1px solid rgba(255,255,255,.7)}
+.trust{color:#665a6c;border-color:rgba(67,47,79,.12)}
+section.content{padding:76px 0}
+.section-head{max-width:720px}
+.card,.tool-card,.sleep-helper,.seven-program,.practice-panel,.sleep-log{background:rgba(255,250,245,.78);border:1px solid rgba(67,47,79,.1);box-shadow:0 12px 32px rgba(67,47,79,.07);backdrop-filter:blur(12px)}
+.card{border-radius:20px}
+.card:hover{border-color:rgba(116,83,154,.3);background:#fffaf5}
+.icon{background:#eee2ef;color:#74539a}
+.banner,.social-callout{background:linear-gradient(115deg,#392849,#60446f);border:1px solid rgba(255,255,255,.22)}
+.banner p,.social-callout p{color:#eee3ee}
+.banner .btn{background:#fff2e6;color:#493454}
+.article-card{background:rgba(255,250,245,.84)}
+.read-link,.sleep-audio-link{color:#74539a}
+.sleep-option,.program-day,.program-detail,.progress-calendar,.sleep-average{background:#f4eaf1;color:#382746;border-color:rgba(116,83,154,.15)}
+.sleep-option span:last-child,.program-detail p,.program-detail li,.sleep-result p,.sleep-result li{color:#62596a}
+.sleep-option[aria-pressed=true],.program-day[aria-pressed=true]{background:#eee2ef;border-color:#74539a}
+.sleep-result,.program-task,.sleep-insight{background:#f1e6f0;color:#51445c;border-color:rgba(116,83,154,.2)}
+.sleep-result p,.sleep-result li,.program-task,.sleep-insight{color:#62596a}
+.sleep-result h3,.program-detail h3,.sleep-log h3,.sleep-average strong{color:#382746}
+.sleep-log-form input,.sleep-log-form select,.tool-card input,.tool-card select{background:#fffaf5;color:#382746;border-color:rgba(67,47,79,.18)}
+.sleep-log-form label,.tool-card label{color:#51465b}
+.sleep-log-intro,.sleep-average span,.sleep-log-note,.disclaimer,.program-note,.sleep-helper-note{color:#776b7a}
+.sleep-chart .sleep-bar{background:linear-gradient(180deg,#b99bc8,#74539a)}
+.calendar-day{background:#fffaf5;border-color:rgba(67,47,79,.12)}
+.calendar-day .cal-date{color:#382746}
+.calendar-day .cal-name,.calendar-day .cal-mark{color:#776b7a}
+footer{background:#f1e4da;color:#665a6c}
+.foot{border-color:rgba(67,47,79,.12)}
+.tool-action,.sleep-log-form button,.program-controls button.primary{background:#74539a;color:white}
+.program-controls button,.sleep-reset{color:#51465b;border-color:rgba(67,47,79,.2)}
+@media(max-width:800px){.hero{padding:35px 0 28px}.visual{min-height:280px}.trust{gap:12px 22px}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.visual{min-height:230px}.cards{grid-template-columns:1fr}.hero{padding-top:28px}}
+
+</style>
 </head>
 <body>
   <header><div class="wrap nav">
@@ -186,12 +309,12 @@
     <div class="wrap hero">
       <div>
         <div class="eyebrow"><i class="dot"></i> Наука о сне и благополучии</div>
-        <h1>Лучше понимать сон.<br><em>Лучше чувствовать жизнь.</em></h1>
-        <p class="lead">Научные знания о сне, медитации и осознанном восстановлении. Пространство, где можно замедлиться, лучше понять себя и постепенно выстроить заботливые ритуалы.</p>
-        <div class="actions"><a class="btn" href="#start">Узнать больше <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#approach">Наш подход</a></div>
+        <h1>Сон по науке<br>и ментальное <em>здоровье</em></h1>
+        <p class="lead">Научно обоснованные медитации для крепкого сна, спокойного ума и гармоничной жизни.</p>
+        <div class="actions"><a class="btn" href="#start">Получить бесплатную медитацию <span aria-hidden="true">→</span></a><a class="btn secondary" href="#approach">Как это работает</a></div>
         <div class="note">Меньше шума. Больше осознанности. Наука — в основе каждой практики.</div>
       </div>
-      <div class="visual" aria-label="Абстрактная иллюстрация спокойствия и восстановления"><div class="orbit"></div><div class="orb"></div><div class="float-card fc1">Ваш вечер<strong>Время замедлиться</strong></div><div class="float-card fc2">Три опоры<strong>Сон · Практика · Баланс</strong></div><span class="spark s1">✧</span><span class="spark s2">✦</span></div>
+      <div class="visual" role="img" aria-label="Спокойный вечер и сон"></div>
     </div>
     <div class="wrap trust"><span>Научный подход</span><span>Понятный язык</span><span>Бережное отношение</span><span>Практика без крайностей</span></div>
     <section class="content" id="approach"><div class="wrap">
